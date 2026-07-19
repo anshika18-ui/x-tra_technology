@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     "Dehradun IT Provider"
   ],
   authors: [{ name: "X-Tra Technology" }],
+  icons: {
+    icon: "/image.svg",
+  },
   openGraph: {
     title: "X-Tra Technology | Enterprise IT Infrastructure & Digital Automation",
     description:

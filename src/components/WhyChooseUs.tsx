@@ -6,7 +6,7 @@ import { Cpu, Award, Zap, Clock, ShieldCheck } from "lucide-react";
 export default function WhyChooseUs() {
   return (
     <section className="py-20 lg:py-28 bg-[#F8FAFC] text-slate-900 border-t border-slate-200/80 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-6 sm:px-10 lg:px-16">
         {/* Section Badge & Title */}
         <div className="space-y-3 mb-14">
           <div className="text-xs font-bold uppercase tracking-widest text-[#0A4D9D]">

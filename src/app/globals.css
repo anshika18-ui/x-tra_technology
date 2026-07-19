@@ -28,21 +28,29 @@
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #94a3b8;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #0A4D9D;
 }
 
 /* Infinite Marquee Keyframe */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -57,8 +65,15 @@
 
 /* Floating animation */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .animate-float {
@@ -69,10 +84,36 @@
   animation: float 7s ease-in-out infinite;
 }
 
+/* 3D Vertical Center Axis Rotation Animation */
+@keyframes spinVerticalAxis {
+  0% {
+    transform: perspective(1000px) rotateX(22deg) rotateY(0deg);
+  }
+
+  100% {
+    transform: perspective(1000px) rotateX(22deg) rotateY(360deg);
+  }
+}
+
+.animate-spin-vertical {
+  animation: spinVerticalAxis 16s linear infinite;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+}
+
 /* Pulse Glow */
 @keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
 }
 
 .animate-glow {
@@ -107,14 +148,14 @@
 /* Grid & Dots background pattern */
 .bg-grid-pattern {
   background-size: 36px 36px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
 .bg-grid-pattern-light {
   background-size: 36px 36px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
 }

@@ -34,8 +34,8 @@ export default function TestimonialsSection() {
   const next = () => setCurrent((c) => (c === TESTIMONIALS.length - 1 ? 0 : c + 1));
 
   return (
-    <section className="py-24 bg-[#F8FAFC] text-slate-900 border-t border-slate-200">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="py-24 bg-[#eceef6] text-slate-900 border-t border-slate-300/80">
+      <div className="w-full px-6 sm:px-10 lg:px-16 text-center">
         <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-blue-100 text-[#0A4D9D] text-xs font-bold uppercase tracking-wider mb-4">
           CLIENT SUCCESS STORIES
         </div>

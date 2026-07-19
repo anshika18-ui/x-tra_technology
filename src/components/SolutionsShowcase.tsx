@@ -54,18 +54,18 @@ const SOLUTIONS = [
 
 export default function SolutionsShowcase({ onOpenContactModal }: SolutionsShowcaseProps) {
   return (
-    <section id="solutions" className="py-24 bg-[#03142B] text-white bg-grid-pattern relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="solutions" className="py-24 bg-[#eceef6] text-slate-900 bg-grid-pattern-light relative border-t border-slate-300/80">
+      <div className="w-full px-6 sm:px-10 lg:px-16 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold uppercase tracking-wider border border-white/15">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-blue-100/80 text-[#0A4D9D] text-xs font-bold uppercase tracking-wider border border-blue-200">
               FEATURED SOLUTIONS
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
               Pre-Engineered Enterprise Solution Packages
             </h2>
           </div>
-          <p className="text-slate-300 text-sm sm:text-base max-w-md">
+          <p className="text-slate-600 text-sm sm:text-base max-w-md">
             Turnkey technology blueprints designed for rapid deployment, multi-vendor compatibility, and scalable expansion.
           </p>
         </div>
@@ -77,35 +77,35 @@ export default function SolutionsShowcase({ onOpenContactModal }: SolutionsShowc
             return (
               <div
                 key={idx}
-                className="group rounded-3xl bg-slate-900/80 border border-white/10 p-8 flex flex-col justify-between hover:border-sky-400/50 hover:bg-slate-900 transition-all duration-300 shadow-2xl relative overflow-hidden"
+                className="group rounded-3xl bg-white border border-slate-300/80 p-8 flex flex-col justify-between hover:border-blue-400 hover:shadow-xl transition-all duration-300 shadow-sm relative overflow-hidden"
               >
                 {/* Background Gradient Glow */}
-                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${sol.color} opacity-10 group-hover:opacity-25 blur-2xl transition-opacity`}></div>
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${sol.color} opacity-10 group-hover:opacity-20 blur-2xl transition-opacity`}></div>
 
                 <div className="space-y-4 relative z-10">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full bg-white/10 text-sky-300 border border-white/10">
+                    <span className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full bg-blue-50 text-[#0A4D9D] border border-blue-100">
                       {sol.badge}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-white/10 text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4D9D] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <IconComp className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-extrabold text-white group-hover:text-sky-300 transition-colors">
+                  <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-[#0A4D9D] transition-colors">
                     {sol.title}
                   </h3>
 
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {sol.desc}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between relative z-10">
-                  <span className="text-xs text-slate-400">Complete Turnkey Package</span>
+                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between relative z-10">
+                  <span className="text-xs text-slate-500">Complete Turnkey Package</span>
                   <button
                     onClick={onOpenContactModal}
-                    className="flex items-center space-x-1 text-xs font-bold text-sky-400 group-hover:text-sky-300 transition-colors"
+                    className="flex items-center space-x-1 text-xs font-bold text-[#0A4D9D] group-hover:text-blue-700 transition-colors"
                   >
                     <span>Request Blueprint</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

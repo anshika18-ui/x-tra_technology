@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight, ShieldCheck, Server, Building2, Clock } from "lucide-react";
 
 interface AboutSectionProps {
   onOpenContactModal: () => void;
@@ -10,33 +9,42 @@ interface AboutSectionProps {
 
 export default function AboutSection({ onOpenContactModal }: AboutSectionProps) {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-white text-slate-900 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="about" className="py-20 lg:py-28 bg-[#eceef6] text-slate-900 relative overflow-hidden">
+      <div className="w-full px-6 sm:px-10 lg:px-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Clean Enterprise Hardware Image */}
+          {/* Left Column: Interactive Capabilities Grid */}
           <div className="lg:col-span-6 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative rounded-3xl bg-slate-900 p-2 shadow-2xl overflow-hidden border border-slate-200">
-                <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-white/10">
-                  <Image
-                    src="/hardware-clean.jpg"
-                    alt="X-Tra Technology IT Infrastructure Hardware"
-                    width={1024}
-                    height={731}
-                    className="w-full h-auto object-cover rounded-2xl"
-                  />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-6 rounded-2xl bg-white border border-slate-300/80 shadow-sm space-y-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4D9D] flex items-center justify-center font-bold">
+                  <ShieldCheck className="w-5 h-5" />
                 </div>
+                <div className="text-xl font-black text-slate-900">100% Secure</div>
+                <div className="text-xs text-slate-600 font-medium leading-relaxed">Enterprise Security & Compliance Blueprint</div>
               </div>
 
-              {/* Bottom Badge: 15+ Technology Domains */}
-              <div className="absolute -bottom-6 -left-4 bg-white px-6 py-4 rounded-2xl shadow-xl border border-slate-200 flex items-center space-x-4">
-                <div className="text-3xl font-black text-[#0A4D9D] font-sans">
-                  15+
+              <div className="p-6 rounded-2xl bg-white border border-slate-300/80 shadow-sm space-y-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4D9D] flex items-center justify-center font-bold">
+                  <Server className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="font-extrabold text-slate-900 text-sm leading-tight">Technology</div>
-                  <div className="text-xs text-slate-500 font-medium">Domains Covered</div>
+                <div className="text-xl font-black text-slate-900">15+ Domains</div>
+                <div className="text-xs text-slate-600 font-medium leading-relaxed">Datacenter, Cloud & End-User IT Solutions</div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-slate-300/80 shadow-sm space-y-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4D9D] flex items-center justify-center font-bold">
+                  <Building2 className="w-5 h-5" />
                 </div>
+                <div className="text-xl font-black text-slate-900">Tier-1 OEM</div>
+                <div className="text-xs text-slate-600 font-medium leading-relaxed">Authorised Partner for Dell, Fortinet & Sophos</div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-slate-300/80 shadow-sm space-y-3 hover:shadow-md transition-shadow">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4D9D] flex items-center justify-center font-bold">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div className="text-xl font-black text-slate-900">24/7 AMC</div>
+                <div className="text-xs text-slate-600 font-medium leading-relaxed">Rapid On-site SLA & Spares Guarantee</div>
               </div>
             </div>
           </div>

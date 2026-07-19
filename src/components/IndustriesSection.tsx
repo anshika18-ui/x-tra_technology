@@ -17,7 +17,7 @@ const INDUSTRIES = [
 export default function IndustriesSection() {
   return (
     <section id="industries" className="py-20 bg-[#F8FAFC] text-slate-900 border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-6 sm:px-10 lg:px-16">
         <div className="space-y-2 mb-12">
           <div className="text-xs font-bold uppercase tracking-widest text-[#0A4D9D]">
             INDUSTRIES WE SERVE

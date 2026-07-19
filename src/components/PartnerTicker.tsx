@@ -33,12 +33,12 @@ const LOGO_COMPONENTS = [
 
 export default function PartnerTicker() {
   return (
-    <section id="partners" className="bg-[#021024] py-8 border-b border-white/10 overflow-hidden relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-widest text-slate-300">
+    <section id="partners" className="bg-slate-50 py-8 border-y border-slate-200/80 overflow-hidden relative">
+      <div className="w-full px-6 sm:px-10 lg:px-16 mb-4 flex items-center justify-between">
+        <span className="text-xs font-bold uppercase tracking-widest text-slate-500 font-sans">
           TRUSTED BY LEADING GLOBAL PARTNERS
         </span>
-        <span className="text-xs font-semibold text-sky-400 hidden sm:inline">
+        <span className="text-xs font-semibold text-blue-600 hidden sm:inline font-sans">
           Official Authorised Enterprise Systems Integrator
         </span>
       </div>
@@ -46,9 +46,9 @@ export default function PartnerTicker() {
       {/* Marquee Track */}
       <div className="relative w-full overflow-hidden py-3">
         {/* Left Fade */}
-        <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-[#021024] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none"></div>
         {/* Right Fade */}
-        <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-[#021024] to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none"></div>
 
         <div className="animate-marquee flex items-center space-x-12">
           {[...LOGO_COMPONENTS, ...LOGO_COMPONENTS].map((item, idx) => {
@@ -56,10 +56,10 @@ export default function PartnerTicker() {
             return (
               <div
                 key={idx}
-                className="flex items-center justify-center px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition-all duration-200 shrink-0 cursor-pointer group hover:scale-105"
+                className="flex items-center justify-center px-6 py-3 rounded-2xl bg-white hover:bg-blue-50/60 border border-slate-200/80 transition-all duration-200 shrink-0 cursor-pointer group hover:scale-105 shadow-sm"
                 title={item.name}
               >
-                <LogoComp className="h-7 text-white" />
+                <LogoComp className="h-7 text-slate-800" />
               </div>
             );
           })}

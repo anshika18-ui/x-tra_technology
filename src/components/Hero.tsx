@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import DecryptText from "./DecryptText";
 
 interface HeroProps {
   onOpenContactModal: () => void;
@@ -10,84 +11,123 @@ interface HeroProps {
 
 export default function Hero({ onOpenContactModal }: HeroProps) {
   return (
-    <section className="relative bg-[#03142B] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden border-b border-white/10">
-      {/* Ambient Backdrop Radial Glow */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[650px] h-[650px] bg-blue-600/20 rounded-full blur-[160px] pointer-events-none"></div>
+    <section className="relative bg-white text-slate-900 h-[calc(100vh-80px)] min-h-[640px] flex items-center overflow-hidden border-b border-slate-100">
+      {/* Background Tech Curve Wave Graphic & Glowing Blue Nodes */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Subtle Tech Grid / Ambient Radial Glow */}
+        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-blue-100/40 rounded-full blur-[140px]"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Hero Copy */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Top Pill Badge */}
-            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-sky-400"></span>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-200">
-                WELCOME TO X-TRA TECHNOLOGY
-              </span>
+        {/* Digital Curving Blue Line & Connection Dots SVG */}
+        <svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 1440 800"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          {/* Main Diagonal Digital Curve */}
+          <path
+            d="M -100 920 C 380 880 720 800 1120 480 C 1320 340 1460 260 1600 200"
+            stroke="url(#blue-wave-gradient)"
+            strokeWidth="2.5"
+            strokeDasharray="8 6"
+            className="opacity-60"
+          />
+          <path
+            d="M -100 950 C 400 910 740 820 1140 500 C 1340 360 1480 280 1620 220"
+            stroke="#93C5FD"
+            strokeWidth="1.5"
+            className="opacity-30"
+          />
+
+          {/* Connection Glowing Dots along the curve */}
+          <circle cx="280" cy="870" r="4" fill="#2563EB" />
+          <circle cx="580" cy="780" r="5" fill="#2563EB" />
+          <circle cx="850" cy="610" r="4" fill="#38BDF8" />
+          <circle cx="1100" cy="480" r="6" fill="#2563EB" />
+
+          <defs>
+            <linearGradient id="blue-wave-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#1D4ED8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div className="w-full px-6 sm:px-12 lg:px-20 relative z-10 max-w-[1800px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          {/* Left Column (50% width): Hero Copy & Call To Action */}
+          <div className="lg:col-span-6 space-y-6 text-left">
+            
+            {/* Top Subtitle Text */}
+            <div className="text-[#2563EB] font-bold text-xs sm:text-sm tracking-[0.18em] uppercase">
+              WELCOME TO X-TRA TECHNOLOGY
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-              Transforming Businesses Through{" "}
-              <span className="text-white">Intelligent IT Infrastructure</span>
-            </h1>
+            <div className="space-y-1">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                Transforming Businesses <br />
+                Through Intelligent
+              </h1>
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A56C6] h-[1.4em] sm:h-[1.3em] flex items-start">
+                <DecryptText
+                  phrases={[
+                    "IT HARDWARE SOLUTIONS",
+                    "SOFTWARE SOLUTIONS",
+                    "SECURITY SYSTEMS",
+                    "BOARD ROOM SOLUTIONS",
+                    "VIDEO & AUDIO-CONFERENCING SOLUTIONS",
+                  ]}
+                  intervalDuration={4000}
+                  scrambleSpeed={30}
+                />
+              </div>
+            </div>
 
-            {/* Subheading */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
+            {/* Subtitle / Description Paragraph */}
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl pt-4 sm:pt-6">
               Enterprise-grade hardware, cybersecurity, networking, collaboration and digital automation solutions under one roof.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            {/* Action Buttons */}
+            <div className="pt-3 sm:pt-5 flex flex-wrap items-center gap-4">
               <a
                 href="#services"
-                className="inline-flex items-center space-x-3 px-7 py-3.5 rounded-full bg-[#1565C0] hover:bg-blue-600 text-white font-semibold text-base shadow-xl transition-colors group"
+                className="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-lg bg-[#0A56C6] hover:bg-blue-700 text-white font-semibold text-base shadow-md shadow-blue-600/20 transition-all duration-200 group"
               >
                 <span>Explore Services</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
               <button
                 onClick={onOpenContactModal}
-                className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white border border-white/30 font-semibold text-base transition-colors"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base transition-colors shadow-sm"
               >
                 <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4 text-sky-300" />
+                <Phone className="w-4 h-4 text-slate-600" />
               </button>
             </div>
 
-            {/* Quick Metrics */}
-            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
-              <div>
-                <div className="text-2xl font-extrabold text-white">15+</div>
-                <div className="text-xs text-slate-400 font-medium">Tech Domains</div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-white">10+</div>
-                <div className="text-xs text-slate-400 font-medium">Global OEM Partners</div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-emerald-400">99.9%</div>
-                <div className="text-xs text-slate-400 font-medium">Uptime Guarantee</div>
-              </div>
+          </div>
+
+          {/* Right Column (50% width): 3D IT Infrastructure Hardware Showcase */}
+          <div className="lg:col-span-6 relative flex justify-center lg:justify-end items-center mt-8 lg:mt-0">
+            <div className="relative w-full max-w-lg lg:max-w-xl">
+              <Image
+                src="/hero_it_infrastructure_showcase.png"
+                alt="X-Tra Technology Enterprise IT Infrastructure, Dell Laptop, Security Camera, Server Rack, Network Switch, and IP Phone"
+                width={1200}
+                height={800}
+                className="w-full h-auto object-contain drop-shadow-2xl"
+                priority
+              />
             </div>
           </div>
 
-          {/* Right Column: Pristine Clean Enterprise Hardware Picture Only */}
-          <div className="lg:col-span-5 relative flex justify-center items-center">
-            <div className="relative w-full max-w-lg rounded-3xl bg-slate-900/60 p-3 border border-white/10 shadow-2xl backdrop-blur-sm overflow-hidden">
-              <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-white/10">
-                <Image
-                  src="/hardware-clean.jpg"
-                  alt="X-Tra Technology Enterprise IT Hardware"
-                  width={1024}
-                  height={731}
-                  className="w-full h-auto object-cover rounded-2xl"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

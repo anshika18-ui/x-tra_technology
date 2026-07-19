@@ -9,8 +9,8 @@ interface CtaBannerProps {
 
 export default function CtaBanner({ onOpenContactModal }: CtaBannerProps) {
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 bg-[#eceef6]">
+      <div className="w-full px-6 sm:px-10 lg:px-16">
         <div className="relative rounded-3xl bg-gradient-to-r from-[#03142B] via-[#0A4D9D] to-[#051833] p-10 sm:p-14 text-white shadow-2xl overflow-hidden border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Subtle City Skyline Overlay Glow */}
           <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
