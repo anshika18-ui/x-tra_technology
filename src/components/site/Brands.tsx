@@ -15,12 +15,12 @@ const logos: Record<
   string,
   { src: StaticImageData; size: string; wordmark?: boolean }
 > = {
-  "Dell Technologies": { src: dell, size: "h-18 w-18 lg:h-22 lg:w-22" },
-  Fortinet: { src: fortinet, size: "h-13 w-auto lg:h-15" },
-  Sophos: { src: sophos, size: "h-15 w-auto lg:h-18" },
-  "Trend Micro": { src: trendMicro, size: "h-16 w-16 lg:h-20 lg:w-20" },
-  Epson: { src: epson, size: "h-auto w-40 lg:w-48", wordmark: true },
-  Brother: { src: brother, size: "h-auto w-40 lg:w-48", wordmark: true },
+  "Dell Technologies": { src: dell, size: "h-16 w-16 lg:h-18 lg:w-18" },
+  Fortinet: { src: fortinet, size: "h-11 w-auto lg:h-12" },
+  Sophos: { src: sophos, size: "h-13 w-auto lg:h-15" },
+  "Trend Micro": { src: trendMicro, size: "h-14 w-14 lg:h-16 lg:w-16" },
+  Epson: { src: epson, size: "h-auto w-36 lg:w-40", wordmark: true },
+  Brother: { src: brother, size: "h-auto w-36 lg:w-40", wordmark: true },
 };
 
 export function Brands() {
@@ -29,7 +29,7 @@ export function Brands() {
       <div className="brand-intro on-blue">
         <h2 className="display title text-white">Brands we work with</h2>
         <div className="mt-6 xl:mt-auto">
-          <p className="max-w-[36ch] text-lg">
+          <p className="max-w-[36ch]">
             Already know what you want? Pick a product and we will take you to
             it, then carry the brand into your enquiry.
           </p>
@@ -45,14 +45,14 @@ export function Brands() {
               className="brand-tile"
               style={{ "--brand": brand.color } as CSSProperties}
             >
-              <h3 className="flex min-h-22 items-center gap-4">
+              <h3 className="flex min-h-18 items-center gap-4">
                 <Image
                   src={logo.src}
                   alt={logo.wordmark ? brand.name : ""}
                   className={`shrink-0 ${logo.size}`}
                 />
                 {!logo.wordmark && (
-                  <span className="text-[1.625rem] leading-[1.05] font-bold tracking-[-0.03em] 2xl:text-[2rem]">
+                  <span className="text-[1.375rem] leading-[1.1] font-bold tracking-[-0.025em]">
                     {brand.name}
                   </span>
                 )}
