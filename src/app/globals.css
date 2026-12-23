@@ -21,12 +21,11 @@
 
 :root {
   --header: 64px;
-  --row: 118px;
-  --gutter: clamp(20px, 4.6vw, 104px);
+  --gutter: clamp(20px, 5vw, 112px);
 }
 @media (min-width: 64rem) {
   :root {
-    --header: 84px;
+    --header: 72px;
   }
 }
 
@@ -83,16 +82,17 @@
     line-height: 1.04;
   }
   .title {
-    font-size: clamp(2.25rem, 4.4vw, 5.25rem);
+    font-size: clamp(2rem, 2.7vw, 3.5rem);
+    line-height: 1.12;
   }
   .btn {
     display: inline-flex;
-    min-height: 52px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     gap: 10px;
     border-radius: 6px;
-    padding: 12px 24px;
+    padding: 10px 22px;
     font-weight: 700;
     line-height: 1.25;
     transition:
@@ -152,11 +152,11 @@
   }
   .field {
     width: 100%;
-    min-height: 52px;
+    min-height: 48px;
     border: 1.5px solid var(--color-field);
     border-radius: 4px;
     background: #fff;
-    padding: 12px 14px;
+    padding: 10px 14px;
     color: var(--color-ink);
     font-size: 1rem;
     line-height: 1.5;
@@ -192,7 +192,7 @@
   right: 20px;
   bottom: 0;
   left: 20px;
-  height: 7px;
+  height: 5px;
   background: #fff;
   transform: scaleY(0);
   transform-origin: bottom;
@@ -417,17 +417,16 @@
 .solution-name {
   display: block;
   color: var(--color-ink);
-  font-size: clamp(1.375rem, 1.9vw, 2.25rem);
+  font-size: clamp(1.25rem, 1.35vw, 1.625rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .solution-summary {
   display: block;
-  max-width: 48ch;
-  margin-top: 6px;
+  margin-top: 2px;
   color: var(--color-slate);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.5;
@@ -435,8 +434,8 @@
 }
 .solution-toggle {
   display: flex;
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -475,7 +474,8 @@
 }
 /* Solid colour behind each drawing, chosen so the equipment stands out. */
 .solution-art {
-  height: clamp(250px, 66vw, 460px);
+  position: relative;
+  height: clamp(230px, 60vw, 420px);
   overflow: clip;
   background: var(--color-blue);
 }
@@ -492,30 +492,79 @@
   padding: 24px var(--gutter) 0;
 }
 @media (min-width: 64rem) {
+  /* Heading, all six solutions and the open one share a single screen. */
+  .solutions-screen {
+    --head: 108px;
+    --list: clamp(
+      500px,
+      calc(100svh - var(--header) - var(--head) - 24px),
+      720px
+    );
+    --also: 64px;
+  }
+  .solutions-head {
+    display: flex;
+    height: var(--head);
+    align-items: center;
+  }
   .solutions {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: repeat(6, minmax(var(--row), auto)) 1fr;
+    min-height: var(--list);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: repeat(6, minmax(0, 1fr)) minmax(var(--also), auto);
   }
   .solutions > li {
     display: contents;
   }
   .solution-row {
     grid-column: 1;
-    /* Keep the top of the list in view whichever row is linked to. */
-    scroll-margin-top: calc(var(--i) * var(--row));
+    /* Bring the heading, not just the row, to the top of the screen. */
+    scroll-margin-top: calc(
+      var(--head) + var(--i) * (var(--list) - var(--also)) / 6
+    );
   }
   .solution-panel {
     grid-column: 2;
     grid-row: 1 / -1;
   }
-  .solution-also {
-    grid-column: 1;
-    padding-block: 32px 64px;
-    padding-right: 40px;
+  .solution-detail {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
   }
   .solution-art {
-    height: clamp(380px, 32vw, 640px);
+    height: auto;
+    min-height: 170px;
+    flex: 1;
+  }
+  .solution-art > svg {
+    position: absolute;
+    inset: 0;
+  }
+  .solution-also {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    padding-block: 0;
+    padding-right: 28px;
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Small laptops: spend less height on the heading and drawing. */
+@media (min-width: 64rem) and (max-height: 700px) {
+  .solutions-screen {
+    --head: 76px;
+    --list: clamp(
+      440px,
+      calc(100svh - var(--header) - var(--head) - 14px),
+      720px
+    );
+    --also: 52px;
+  }
+  .solution-art {
+    min-height: 110px;
   }
 }
 
@@ -556,14 +605,14 @@
 }
 .brand-product {
   display: flex;
-  min-height: 52px;
+  min-height: 46px;
   padding-block: 8px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   border-top: 1.5px solid var(--color-rule);
   color: var(--color-ink);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -593,8 +642,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .brand-tile {
-    min-height: 270px;
-    padding: 32px clamp(24px, 2.4vw, 48px) 24px;
+    min-height: 230px;
+    padding: 32px clamp(24px, 2.4vw, 48px) 20px;
   }
   .brand-tile:nth-child(3n + 1) {
     padding-left: var(--gutter);
@@ -603,16 +652,16 @@
 @media (min-width: 80rem) {
   .brand-wall {
     grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(330px, 21vw));
+    grid-template-rows: repeat(2, minmax(270px, 17vw));
   }
   .brand-intro {
     grid-column: 1;
     grid-row: 1 / -1;
-    padding: 72px 40px 56px var(--gutter);
+    padding: 56px 40px 48px var(--gutter);
   }
   .brand-tile,
   .brand-tile:nth-child(3n + 1) {
-    padding: 40px clamp(24px, 2.4vw, 48px) 28px;
+    padding: 36px clamp(28px, 2.8vw, 56px) 24px;
   }
 }
 
@@ -697,29 +746,29 @@
     padding: 0;
   }
   .setup-inline .setup-art {
-    max-width: 250px;
-    margin-bottom: 20px;
+    max-width: 190px;
+    margin-bottom: 16px;
   }
   /* The line runs behind the firewall and cabinet, then out to the devices. */
   .setup-inline::before {
-    top: 90px;
+    top: 67px;
     right: -125px;
-    left: 125px;
+    left: 95px;
     height: 3px;
   }
   .setup-inline:last-child::before {
     right: -72px;
   }
   .setup-devices::before {
-    top: 76px;
-    bottom: 76px;
+    top: 58px;
+    bottom: 58px;
     left: 0;
     width: 3px;
   }
   .setup-branch::before {
     top: calc(50% - 1.5px);
     left: 0;
-    width: 145px;
+    width: 120px;
     height: 3px;
   }
   .setup-devices {
@@ -727,10 +776,10 @@
     grid-row: 1 / -1;
     display: grid;
     align-content: space-between;
-    gap: 12px;
+    gap: 40px;
   }
   .setup-branch {
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns: 162px minmax(0, 1fr);
     gap: 24px;
     padding: 0 0 0 40px;
   }
