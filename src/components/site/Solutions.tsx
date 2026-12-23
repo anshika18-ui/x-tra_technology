@@ -27,12 +27,14 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
 
   return (
     <section id="solutions" className="bg-white">
-      <div className="py-16 lg:pt-28 lg:pb-0">
-        <h2 className="display wrap title">
-          What do you need for your workplace?
-        </h2>
+      <div className="solutions-screen py-16 lg:pt-0 lg:pb-24">
+        <div className="solutions-head wrap">
+          <h2 className="display title">
+            What do you need for your workplace?
+          </h2>
+        </div>
 
-        <ul className="solutions mt-9 lg:mt-16">
+        <ul className="solutions mt-8 lg:mt-0">
           {solutions.map((solution, i) => {
             const isOpen = open === solution.slug;
             return (
@@ -51,7 +53,7 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
                     onClick={(e) =>
                       toggle(solution.slug, e.currentTarget.parentElement!)
                     }
-                    className="group flex h-full min-h-22 w-full items-center gap-5 px-(--gutter) py-4 text-left lg:pr-10"
+                    className="group flex h-full min-h-22 w-full items-center gap-5 px-(--gutter) py-4 text-left lg:min-h-0 lg:py-2 lg:pr-7"
                   >
                     <span className="grow">
                       <span className="solution-name">{solution.name}</span>
@@ -74,10 +76,10 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
           })}
           <li>
             <p className="solution-also">
-              We also supply CCTV and other physical security equipment.{" "}
+              We also supply CCTV and physical security.{" "}
               <AskLink
                 topic={topics.physicalSecurity}
-                className="link inline-flex min-h-11 items-center"
+                className="link inline-flex min-h-11 items-center whitespace-nowrap"
               >
                 Ask about CCTV
               </AskLink>
@@ -132,19 +134,19 @@ function Detail({ solution, art }: { solution: Solution; art: ReactNode }) {
     : solution.enquiries;
 
   return (
-    <div className="pb-9 lg:pb-20">
+    <div className="solution-detail pb-9 lg:pb-0">
       <div className="solution-art" data-solution={solution.slug}>
         {art}
       </div>
-      <div className="px-(--gutter) pt-7 lg:pt-10 lg:pl-14">
-        <p className="max-w-[62ch] text-lg leading-relaxed font-medium text-ink lg:text-[1.375rem] lg:leading-normal">
+      <div className="px-(--gutter) pt-7 lg:pt-6 lg:pl-10">
+        <p className="max-w-[72ch] text-[1.0625rem] leading-relaxed font-medium text-ink">
           {solution.intro}
         </p>
-        <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+        <dl className="mt-5 grid gap-x-10 gap-y-5 lg:mt-4 lg:gap-y-3 sm:grid-cols-2">
           {solution.items.map((item) => (
             <div key={item.name}>
               <dt className="font-bold text-ink">{item.name}</dt>
-              <dd className="text-base">{item.text}</dd>
+              <dd className="text-[0.9375rem] leading-normal">{item.text}</dd>
             </div>
           ))}
           {solution.brands.length > 0 && (
@@ -152,11 +154,13 @@ function Detail({ solution, art }: { solution: Solution; art: ReactNode }) {
               <dt className="font-bold text-ink">
                 {solution.brands.length > 1 ? "Brands" : "Brand"}
               </dt>
-              <dd className="text-base">{solution.brands.join(", ")}</dd>
+              <dd className="text-[0.9375rem] leading-normal">
+                {solution.brands.join(", ")}
+              </dd>
             </div>
           )}
         </dl>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap lg:mt-5 items-center gap-3">
           {enquiries.map((enquiry, i) => (
             <AskLink
               key={enquiry.topic}
