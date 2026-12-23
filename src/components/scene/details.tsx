@@ -47,7 +47,7 @@ function Frame({
       viewBox={[x + w / 2 - W / 2, y + h / 2 - H / 2, W, H]
         .map((n) => n.toFixed(1))
         .join(" ")}
-      className="block h-auto w-full overflow-visible"
+      className="block h-full w-full overflow-visible"
       aria-hidden="true"
       focusable="false"
     >

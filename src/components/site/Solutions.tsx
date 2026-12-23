@@ -26,20 +26,21 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
   }
 
   return (
-    <section id="solutions" className="border-t border-rule bg-white">
-      <div className="wrap py-16 lg:py-24">
-        <h2 className="display text-[2.125rem] lg:text-[3.25rem]">
+    <section id="solutions" className="bg-white">
+      <div className="py-16 lg:pt-28 lg:pb-0">
+        <h2 className="display wrap title">
           What do you need for your workplace?
         </h2>
 
-        <ul className="solutions mt-9 lg:mt-14">
+        <ul className="solutions mt-9 lg:mt-16">
           {solutions.map((solution, i) => {
             const isOpen = open === solution.slug;
             return (
               <li key={solution.slug}>
                 <h3
                   id={solution.slug}
-                  className="solution-row border-t border-rule"
+                  className="solution-row"
+                  data-open={isOpen || undefined}
                   style={{ "--i": i } as CSSProperties}
                 >
                   <button
@@ -50,15 +51,11 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
                     onClick={(e) =>
                       toggle(solution.slug, e.currentTarget.parentElement!)
                     }
-                    className="group flex h-full min-h-22 w-full items-center gap-5 py-4 text-left"
+                    className="group flex h-full min-h-22 w-full items-center gap-5 px-(--gutter) py-4 text-left lg:pr-10"
                   >
                     <span className="grow">
-                      <span
-                        className={`block text-xl leading-snug font-bold tracking-[-0.02em] transition-colors group-hover:text-deep lg:text-[1.375rem] ${isOpen ? "text-deep" : "text-ink"}`}
-                      >
-                        {solution.name}
-                      </span>
-                      <span className="mt-1 block max-w-[44ch] text-base leading-normal text-pretty text-slate">
+                      <span className="solution-name">{solution.name}</span>
+                      <span className="mt-1 solution-summary">
                         {solution.summary}
                       </span>
                     </span>
@@ -75,17 +72,18 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
               </li>
             );
           })}
+          <li>
+            <p className="solution-also">
+              We also supply CCTV and other physical security equipment.{" "}
+              <AskLink
+                topic={topics.physicalSecurity}
+                className="link inline-flex min-h-11 items-center"
+              >
+                Ask about CCTV
+              </AskLink>
+            </p>
+          </li>
         </ul>
-
-        <p className="border-t border-rule pt-6">
-          We also supply CCTV and other physical security equipment.{" "}
-          <AskLink
-            topic={topics.physicalSecurity}
-            className="link inline-flex min-h-11 items-center"
-          >
-            Ask about CCTV
-          </AskLink>
-        </p>
       </div>
     </section>
   );
@@ -93,14 +91,7 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
 
 function Expand({ open }: { open: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`flex size-10 shrink-0 items-center justify-center rounded-md border-[1.5px] transition-colors ${
-        open
-          ? "border-deep bg-deep text-white"
-          : "border-[#b9c8db] text-deep group-hover:border-deep"
-      }`}
-    >
+    <span aria-hidden="true" className="solution-toggle">
       <svg
         viewBox="0 0 20 20"
         width={18}
@@ -141,10 +132,12 @@ function Detail({ solution, art }: { solution: Solution; art: ReactNode }) {
     : solution.enquiries;
 
   return (
-    <div className="settle pb-9 lg:pb-12">
-      <div className="overflow-hidden rounded-md bg-pale">{art}</div>
-      <div className="pt-6 lg:pt-8">
-        <p className="max-w-[62ch] text-lg leading-relaxed text-ink">
+    <div className="pb-9 lg:pb-20">
+      <div className="solution-art" data-solution={solution.slug}>
+        {art}
+      </div>
+      <div className="px-(--gutter) pt-7 lg:pt-10 lg:pl-14">
+        <p className="max-w-[62ch] text-lg leading-relaxed font-medium text-ink lg:text-[1.375rem] lg:leading-normal">
           {solution.intro}
         </p>
         <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
