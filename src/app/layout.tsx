@@ -3,11 +3,12 @@ import localFont from "next/font/local";
 import { company, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const manrope = localFont({
-  src: "../fonts/manrope-latin-wght-normal.woff2",
-  weight: "200 800",
-  variable: "--font-manrope",
+const mona = localFont({
+  src: "../fonts/mona-sans-latin-standard-normal.woff2",
+  weight: "200 900",
+  variable: "--font-mona",
   display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 const title = `${company.name} | IT supplier and systems integrator in Dehradun`;
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
         url: "/social-preview.png",
         width: 1200,
         height: 630,
-        alt: "X-Tra Technology. From one laptop to a fully connected office.",
+        alt: "X-Tra Technology. Your office, fully connected.",
       },
     ],
   },
@@ -37,17 +38,13 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#04122b" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-IN"
-      className={manrope.variable}
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en-IN" className={mona.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
