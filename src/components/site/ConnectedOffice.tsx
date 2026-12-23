@@ -7,7 +7,7 @@ import { AskLink, SolutionLink } from "./EnquiryProvider";
 
 const { width, height, cables, anchors } = officeScene;
 /** Where to look at each step, as a fraction of the picture's width. */
-const focus = [0.22, 0.42, 0.42, 0.68, 0.6];
+const focus = [0.22, 0.42, 0.42, 0.68, 0.68];
 
 /** The pool of light around each device: centre and radii. */
 const pools: Record<Device, [number, number, number, number]> = {
@@ -27,7 +27,7 @@ const pools: Record<Device, [number, number, number, number]> = {
 export function ConnectedOffice() {
   return (
     <section
-      className="office on-dark"
+      className="office on-blue"
       aria-labelledby="office-title"
       data-scene="office"
       data-step="0"
