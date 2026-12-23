@@ -65,13 +65,13 @@ export function Header() {
           <Image
             src={logo}
             alt={`${company.name}, home`}
-            className="h-auto w-[132px] sm:w-[172px] lg:w-[212px]"
+            className="h-auto w-[132px] sm:w-[172px] lg:w-[184px]"
             priority
           />
           <svg
             viewBox="0 0 100 80"
             preserveAspectRatio="none"
-            className="absolute top-0 left-[calc(100%-1px)] h-full w-9 fill-white sm:w-16 lg:w-24"
+            className="absolute top-0 left-[calc(100%-1px)] h-full w-9 fill-white sm:w-16 lg:w-20"
             aria-hidden="true"
           >
             <path d="M0 0H100C58 4 46 80 0 80Z" />
@@ -102,7 +102,7 @@ export function Header() {
             <span className="xl:hidden">Call</span>
             <span className="max-xl:sr-only">{company.phone.display}</span>
           </a>
-          <AskLink className="btn btn-white hidden min-h-12! py-2! md:inline-flex">
+          <AskLink className="btn btn-white hidden min-h-11! py-2! md:inline-flex">
             Request a quote
           </AskLink>
           <button

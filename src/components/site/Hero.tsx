@@ -18,23 +18,23 @@ export function Hero({ scene }: { scene: ReactNode }) {
           d="M-20 808C560 790 820 420 1460 110V440C1060 470 660 800-20 812Z"
         />
       </svg>
-      <div className="wrap grid items-center gap-x-4 gap-y-12 pt-11 pb-14 lg:min-h-[min(calc(100svh-var(--header)),1100px)] lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] lg:py-10">
+      <div className="wrap grid items-center gap-x-4 gap-y-12 pt-11 pb-14 lg:min-h-[min(calc(100svh-var(--header)),1000px)] lg:grid-cols-[minmax(0,43fr)_minmax(0,57fr)] lg:py-10">
         <div>
           <p className="font-semibold text-white">
             {company.name} · {company.city}
           </p>
-          <h1 className="display mt-4 text-[clamp(2.75rem,12vw,5rem)] text-white lg:mt-6 lg:text-[clamp(2.75rem,4.75vw,7.5rem)]">
+          <h1 className="display mt-4 text-[clamp(2.5rem,11vw,4.25rem)] text-white lg:mt-6 lg:text-[clamp(2.5rem,3.9vw,5.75rem)]">
             From one laptop <br className="max-sm:hidden" />
             to a fully <br className="max-sm:hidden" />
             <span className="text-sky sm:whitespace-nowrap">
               connected office.
             </span>
           </h1>
-          <p className="mt-5 max-w-[42ch] text-lg leading-relaxed lg:mt-7 2xl:text-xl 2xl:leading-relaxed">
+          <p className="mt-5 max-w-[42ch] text-lg leading-relaxed lg:mt-6">
             We supply and install computers, servers, secure networks, printers
             and video conferencing systems for businesses and institutions.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a href="#solutions" className="btn btn-bright max-sm:w-full">
               Explore solutions
             </a>
@@ -47,7 +47,7 @@ export function Hero({ scene }: { scene: ReactNode }) {
             </a>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[820px] lg:max-w-[min(100%,1240px)]">
+        <div className="mx-auto w-full max-w-[820px] lg:max-w-[min(100%,1180px,calc((100svh-var(--header)-72px)*1.26))]">
           <OfficeExplorer>{scene}</OfficeExplorer>
         </div>
       </div>
