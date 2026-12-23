@@ -48,10 +48,12 @@ function Piece({
     <li className={`setup-piece ${className}`}>
       <div className="setup-art">{art}</div>
       <div>
-        <h3 className="text-xl leading-snug tracking-[-0.02em] font-bold">
+        <h3 className="text-lg leading-snug tracking-[-0.02em] font-bold">
           {name}
         </h3>
-        <p className="mt-0.5 max-w-[30ch] text-base leading-normal">{text}</p>
+        <p className="mt-0.5 max-w-[30ch] text-[0.9375rem] leading-normal">
+          {text}
+        </p>
       </div>
     </li>
   );
@@ -64,7 +66,7 @@ export function ExampleSetup() {
       className="bg-[#cfe3fd] text-[#33435a]"
       aria-labelledby="example-title"
     >
-      <div className="wrap py-16 lg:py-28">
+      <div className="wrap py-16 lg:py-20">
         <div className="setup">
           <div className="setup-copy">
             <h2 id="example-title" className="display title">
