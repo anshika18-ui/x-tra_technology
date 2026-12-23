@@ -24,13 +24,11 @@ export function Footer() {
           </ul>
         </nav>
         <ul className="-mt-2">
-          {[company.phone, company.altPhone].map((phone) => (
-            <li key={phone.href}>
-              <a href={phone.href} className={link}>
-                {phone.display}
-              </a>
-            </li>
-          ))}
+          <li>
+            <a href={company.phone.href} className={link}>
+              {company.phone.display}
+            </a>
+          </li>
           <li>
             <a href={`mailto:${company.email}`} className={link}>
               {company.email}

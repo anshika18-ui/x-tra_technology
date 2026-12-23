@@ -9,7 +9,6 @@ export const company = {
   city: "Dehradun, Uttarakhand",
   contactPerson: "Manoj Kr. Upadhyay",
   phone: { display: "+91 95577 91015", href: "tel:+919557791015" },
-  altPhone: { display: "+91 97610 47129", href: "tel:+919761047129" },
   email: "sales@xtratechnology.com",
   altEmail: "xtratechddn@gmail.com",
   address: {
@@ -307,7 +306,6 @@ export const otherBrands = "D-Link, Zscaler and Delta";
 export const topics = {
   help: "Help me choose",
   office: "Complete office setup",
-  physicalSecurity: "CCTV & physical security",
   other: "Something else",
 } as const;
 
@@ -324,7 +322,7 @@ export const topicGroups: { label: string; options: string[] }[] = [
       ),
     ],
   })),
-  { label: "Also available", options: [topics.physicalSecurity, topics.other] },
+  { label: "Anything else", options: [topics.other] },
 ];
 
 export const processSteps = [

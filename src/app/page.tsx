@@ -17,7 +17,7 @@ const structuredData = {
   name: company.name,
   description:
     "IT supplier and systems integrator for businesses and institutions.",
-  telephone: [company.phone.display, company.altPhone.display],
+  telephone: company.phone.display,
   email: company.email,
   address: {
     "@type": "PostalAddress",

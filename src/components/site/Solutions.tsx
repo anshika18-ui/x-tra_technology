@@ -74,17 +74,7 @@ export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
               </li>
             );
           })}
-          <li>
-            <p className="solution-also">
-              We also supply CCTV and physical security.{" "}
-              <AskLink
-                topic={topics.physicalSecurity}
-                className="link inline-flex min-h-11 items-center whitespace-nowrap"
-              >
-                Ask about CCTV
-              </AskLink>
-            </p>
-          </li>
+          <li></li>
         </ul>
       </div>
     </section>

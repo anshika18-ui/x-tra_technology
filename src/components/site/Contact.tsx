@@ -23,15 +23,6 @@ export function Contact() {
               >
                 <span className={underline}>{company.phone.display}</span>
               </a>
-              <p>
-                or{" "}
-                <a
-                  href={company.altPhone.href}
-                  className={`inline-flex min-h-11 items-center font-semibold ${underline}`}
-                >
-                  {company.altPhone.display}
-                </a>
-              </p>
             </div>
             <div>
               <p className={label}>Email</p>
