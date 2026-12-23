@@ -52,10 +52,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header
-      ref={header}
-      className="on-blue sticky top-0 z-30 bg-deep text-white"
-    >
+    <header ref={header} className="header on-dark">
       <div className="flex h-(--header) items-stretch justify-between">
         {/* The logo keeps its white ground, which ends in the logo's own curve. */}
         <a
@@ -65,7 +62,7 @@ export function Header() {
           <Image
             src={logo}
             alt={`${company.name}, home`}
-            className="h-auto w-[132px] sm:w-[172px] lg:w-[184px]"
+            className="h-auto w-[128px] sm:w-[160px] lg:w-[176px]"
             priority
           />
           <svg
@@ -96,19 +93,18 @@ export function Header() {
           </nav>
           <a
             href={company.phone.href}
-            className="flex min-h-11 items-center gap-2 rounded-sm px-2 font-bold lg:hidden xl:flex"
+            className="flex min-h-11 items-center gap-2 rounded-sm px-2 font-semibold text-white lg:hidden"
           >
             <PhoneIcon />
-            <span className="xl:hidden">Call</span>
-            <span className="max-xl:sr-only">{company.phone.display}</span>
+            Call
           </a>
-          <AskLink className="btn btn-white hidden min-h-11! py-2! md:inline-flex">
+          <AskLink className="btn btn-bright hidden min-h-11! py-2! md:inline-flex">
             Request a quote
           </AskLink>
           <button
             ref={toggle}
             type="button"
-            className="-mr-2.5 flex size-11 items-center justify-center rounded-sm lg:hidden"
+            className="-mr-2.5 flex size-11 items-center justify-center rounded-sm text-white lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -123,15 +119,15 @@ export function Header() {
         id="mobile-menu"
         aria-label="Menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full bg-deep pb-2 lg:hidden"
+        className="absolute inset-x-0 top-full bg-navy pb-2 lg:hidden"
       >
         <ul className="wrap pt-2">
           {navigation.map((item) => (
-            <li key={item.href} className="border-b border-white/25">
+            <li key={item.href} className="border-b border-white/20">
               <a
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-14 items-center text-2xl font-bold tracking-tight"
+                className="flex min-h-14 items-center text-2xl font-semibold tracking-tight text-white"
               >
                 {item.label}
               </a>
@@ -141,7 +137,7 @@ export function Header() {
         <div className="wrap py-5">
           <AskLink
             onClick={() => setMenuOpen(false)}
-            className="btn btn-white w-full"
+            className="btn btn-bright w-full"
           >
             Request a quote
           </AskLink>
