@@ -635,7 +635,7 @@
     --f: var(--f4);
   }
   .office-frame > img {
-    filter: brightness(0.82);
+    filter: brightness(0.75);
   }
   [data-light] {
     opacity: 0;
