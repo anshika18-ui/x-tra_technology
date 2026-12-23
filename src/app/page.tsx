@@ -1,13 +1,12 @@
-import { OfficeScene } from "@/components/scene/OfficeScene";
-import { solutionArt } from "@/components/scene/details";
 import { About } from "@/components/site/About";
 import { Brands } from "@/components/site/Brands";
+import { ConnectedOffice } from "@/components/site/ConnectedOffice";
 import { Contact } from "@/components/site/Contact";
 import { EnquiryProvider } from "@/components/site/EnquiryProvider";
-import { ExampleSetup } from "@/components/site/ExampleSetup";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
+import { ScrollScenes } from "@/components/site/ScrollScenes";
 import { Solutions } from "@/components/site/Solutions";
 import { company, solutions } from "@/data/site";
 
@@ -42,14 +41,15 @@ export default function Home() {
       <span id="top" />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero scene={<OfficeScene />} />
-        <Solutions art={solutionArt} />
+        <Hero />
+        <Solutions />
+        <ConnectedOffice />
         <Brands />
-        <ExampleSetup />
         <About />
         <Contact />
       </main>
       <Footer />
+      <ScrollScenes />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
