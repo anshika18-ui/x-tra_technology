@@ -48,7 +48,9 @@ function Piece({
     <li className={`setup-piece ${className}`}>
       <div className="setup-art">{art}</div>
       <div>
-        <h3 className="text-lg leading-snug font-bold">{name}</h3>
+        <h3 className="text-xl leading-snug tracking-[-0.02em] font-bold">
+          {name}
+        </h3>
         <p className="mt-0.5 max-w-[30ch] text-base leading-normal">{text}</p>
       </div>
     </li>
@@ -58,14 +60,14 @@ function Piece({
 /** Shows how the pieces of a small office join up. An example, not a project. */
 export function ExampleSetup() {
   return (
-    <section className="bg-pale" aria-labelledby="example-title">
-      <div className="wrap py-16 lg:py-24">
+    <section
+      className="bg-[#cfe3fd] text-[#33435a]"
+      aria-labelledby="example-title"
+    >
+      <div className="wrap py-16 lg:py-28">
         <div className="setup">
           <div className="setup-copy">
-            <h2
-              id="example-title"
-              className="display text-[2.125rem] lg:text-[3.25rem]"
-            >
+            <h2 id="example-title" className="display title">
               What a new office might need
             </h2>
             <p className="mt-5 max-w-[50ch]">
