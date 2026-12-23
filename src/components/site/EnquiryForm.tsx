@@ -116,21 +116,23 @@ export function EnquiryForm() {
       onFocus={() => {
         startedAt.current ||= Date.now();
       }}
-      className="relative self-start rounded-md bg-white p-5 text-slate outline-none [scroll-margin-top:24px] sm:p-8"
+      className="relative max-w-[760px] outline-none [scroll-margin-top:24px]"
     >
       <h3
         id="enquiry-title"
-        className="text-[1.625rem] leading-tight font-bold tracking-[-0.025em]"
+        className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]"
       >
         Request a quote
       </h3>
 
-      <div className="mt-5 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
         <Field
           id="topic"
-          label="Topic"
+          label="I need help with"
           note={
-            topicIsSuggested ? "Chosen for you. Change it any time." : undefined
+            topicIsSuggested
+              ? "Picked from the page. Change it any time."
+              : undefined
           }
         >
           <span className="relative block">
@@ -143,7 +145,7 @@ export function EnquiryForm() {
                 setStatus({ kind: "idle" });
               }}
               aria-describedby={topicIsSuggested ? "topic-note" : undefined}
-              className="field appearance-none pr-11! font-semibold"
+              className="field appearance-none pr-9!"
             >
               {topicGroups.map((group) => (
                 <optgroup key={group.label} label={group.label}>
@@ -163,7 +165,7 @@ export function EnquiryForm() {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-deep"
+              className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-deep"
             >
               <path d="M5 7.5l5 5 5-5" />
             </svg>
@@ -179,13 +181,14 @@ export function EnquiryForm() {
           error={errors.name}
         />
 
-        <fieldset className="grid gap-x-4 gap-y-5 sm:col-span-2 sm:grid-cols-2">
-          <legend className="mb-2 text-[0.9375rem]">
-            How should we reach you? A phone number or an email is enough.
+        <fieldset className="grid gap-x-10 gap-y-6 sm:col-span-2 sm:grid-cols-2">
+          <legend className="sr-only">
+            Phone or email, whichever suits you
           </legend>
           <Text
             id="phone"
             label="Phone"
+            hint="or email"
             type="tel"
             autoComplete="tel"
             value={fields.phone}
@@ -195,6 +198,7 @@ export function EnquiryForm() {
           <Text
             id="email"
             label="Email"
+            hint="or phone"
             type="email"
             autoComplete="email"
             value={fields.email}
@@ -212,10 +216,10 @@ export function EnquiryForm() {
           <textarea
             id="message"
             name="message"
-            rows={3}
+            rows={2}
             maxLength={limits.message}
             required
-            placeholder="For example, we need 12 laptops and a shared printer for our new office."
+            placeholder="12 laptops and a shared printer for a new office"
             value={fields.message}
             onChange={(e) => set("message")(e.target.value)}
             aria-invalid={Boolean(errors.message)}
@@ -248,7 +252,7 @@ export function EnquiryForm() {
             <button
               type="button"
               onClick={copy}
-              className="btn btn-line max-sm:w-full"
+              className="link min-h-12 px-3 max-sm:w-full"
             >
               Copy enquiry
             </button>
@@ -263,7 +267,7 @@ export function EnquiryForm() {
       <p className="mt-5 text-[0.9375rem] leading-normal">
         {canSend
           ? "We use these details only to reply to your enquiry."
-          : "This opens your own email app with everything filled in. You press send there. We use your details only to reply."}
+          : "Opens in your email app, filled in and ready for you to send."}
       </p>
     </form>
   );
@@ -340,6 +344,7 @@ function Field({
   label,
   error,
   note,
+  hint,
   wide,
   children,
 }: {
@@ -347,13 +352,18 @@ function Field({
   label: string;
   error?: string;
   note?: string;
+  hint?: string;
   wide?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={wide ? "sm:col-span-2" : undefined}>
-      <label htmlFor={id} className="mb-1.5 block font-bold text-ink">
+      <label
+        htmlFor={id}
+        className="block text-[0.9375rem] font-semibold text-ink"
+      >
         {label}
+        {hint && <span className="font-normal text-slate"> {hint}</span>}
       </label>
       {children}
       {note && (
@@ -379,7 +389,7 @@ function Text({
   value,
   onChange,
   error,
-  wide,
+  hint,
   type = "text",
   autoComplete,
 }: {
@@ -388,12 +398,12 @@ function Text({
   value: string;
   onChange: (value: string) => void;
   error?: string;
-  wide?: boolean;
+  hint?: string;
   type?: string;
   autoComplete: string;
 }) {
   return (
-    <Field id={id} label={label} error={error} wide={wide}>
+    <Field id={id} label={label} error={error} hint={hint}>
       <input
         id={id}
         name={id}
