@@ -28,8 +28,18 @@ Everything is in [`src/data/site.ts`](src/data/site.ts). Edit it, run
 `npm run build`, and upload `out/` again. The page, footer, form, search data
 and email drafts all read from that file.
 
-The logo is `src/assets/xtra-logo.png`. The drawings are code, in
-`src/components/scene`.
+The logo is `src/assets/xtra-logo.png`. The product
+pictures in `src/assets/renders` were made for this site in Blender. They show
+generic equipment, not a particular model.
+
+## Animation
+
+All scroll-driven motion is in
+[`ScrollScenes.tsx`](src/components/site/ScrollScenes.tsx), using GSAP
+ScrollTrigger. It only reads the scroll position and never holds the page.
+Visitors who prefer reduced motion, or have no JavaScript, get still pictures
+with every step written out. `src/data/scene-paths.ts` holds the cable
+positions traced from the pictures, so replace the two together.
 
 ## Put it online (GoDaddy cPanel)
 
@@ -74,5 +84,5 @@ not, the visitor keeps their text and is offered an email draft or a call.
 
 ## Credits
 
-Manrope typeface, SIL Open Font License (`src/fonts/OFL.txt`). PHPMailer 6.10,
-LGPL 2.1 (`server/cpanel-mail/private/phpmailer/LICENSE`).
+Mona Sans typeface, SIL Open Font License (`src/fonts/OFL.txt`). GSAP,
+standard no-charge licence. PHPMailer 6.10, LGPL 2.1 (`server/cpanel-mail/private/phpmailer/LICENSE`).
