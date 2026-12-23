@@ -1,17 +1,17 @@
 import { company, directionsUrl } from "@/data/site";
 import { EnquiryForm } from "./EnquiryForm";
 
-const label = "text-[0.9375rem] text-[#d5e5fb]";
+const label = "font-semibold";
 const underline =
-  "underline decoration-white/40 decoration-[1.5px] underline-offset-5 transition-colors hover:decoration-white";
+  "underline decoration-white/60 decoration-[1.5px] underline-offset-5 transition-colors hover:decoration-white";
 
 export function Contact() {
   const { address } = company;
   return (
-    <section id="contact" className="on-blue bg-deep text-white">
-      <div className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-16 lg:py-24">
+    <section id="contact" className="on-blue bg-blue text-white">
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(48vw,720px))] lg:gap-16 lg:py-28">
         <div>
-          <h2 className="display max-w-[12ch] text-[2.375rem] text-white lg:text-[2.75rem] xl:text-[3.75rem]">
+          <h2 className="display max-w-[12ch] text-[2.75rem] text-white lg:text-[clamp(2.75rem,5vw,6.5rem)]">
             Tell us what you’re setting up.
           </h2>
           <address className="mt-9 grid gap-7 not-italic lg:mt-12">
@@ -19,7 +19,7 @@ export function Contact() {
               <p className={label}>Call {company.contactPerson}, sales</p>
               <a
                 href={company.phone.href}
-                className="inline-flex min-h-11 items-center text-[1.75rem] leading-tight font-bold tracking-[-0.02em] sm:text-[2.125rem]"
+                className="inline-flex min-h-11 items-center text-[1.875rem] leading-tight font-bold tracking-[-0.02em] sm:text-[2.75rem]"
               >
                 <span className={underline}>{company.phone.display}</span>
               </a>

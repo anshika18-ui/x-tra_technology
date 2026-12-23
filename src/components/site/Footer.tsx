@@ -2,14 +2,14 @@ import { company, enquiryEndpoint, fullAddress } from "@/data/site";
 import { navigation } from "./navigation";
 
 const link =
-  "inline-flex min-h-11 items-center font-semibold text-ink transition-colors hover:text-deep";
+  "inline-flex min-h-11 items-center font-semibold text-white underline decoration-transparent underline-offset-5 transition-colors hover:decoration-current";
 
 export function Footer() {
   return (
-    <footer className="bg-white">
+    <footer className="on-blue bg-ink text-[#b4c4d9]">
       <div className="wrap grid gap-x-12 gap-y-8 py-12 text-base md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1.1fr_1.5fr] lg:py-16">
         <div>
-          <p className="text-lg font-bold text-ink">{company.name}</p>
+          <p className="text-lg font-bold text-white">{company.name}</p>
           <p className="mt-2 max-w-[34ch]">{fullAddress}</p>
         </div>
         <nav aria-label="Footer">
@@ -38,7 +38,7 @@ export function Footer() {
           </li>
         </ul>
         <div id="privacy">
-          <h2 className="text-base font-bold">Privacy</h2>
+          <h2 className="text-base font-bold text-white">Privacy</h2>
           <p className="mt-2 max-w-[46ch]">
             This website sets no cookies and has no visitor tracking. We use the
             details in your enquiry only to reply to it.{" "}
@@ -49,7 +49,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap">
-        <p className="border-t border-rule py-6 text-[0.9375rem]">
+        <p className="border-t border-white/20 py-6 text-[0.9375rem]">
           © {new Date().getFullYear()} {company.name}. Brand names belong to
           their respective owners.
         </p>
