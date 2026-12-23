@@ -1,55 +1,76 @@
-import type { ReactNode } from "react";
+import tall from "@/assets/renders/hero-tall.webp";
+import wide from "@/assets/renders/hero-wide.webp";
+import { fibres } from "@/data/scene-paths";
 import { company } from "@/data/site";
-import { OfficeExplorer } from "./OfficeExplorer";
+import { AskLink } from "./EnquiryProvider";
 import { PhoneIcon } from "./icons";
 
-export function Hero({ scene }: { scene: ReactNode }) {
+/** Light travelling along the fibres, traced from the same 3D scene. */
+function Pulses({ view }: { view: keyof typeof fibres }) {
+  const { width, height, paths } = fibres[view];
   return (
-    <section className="on-blue relative isolate overflow-clip bg-ink text-[#c5d3e6]">
-      {/* The sweep from the logo, at the scale of the screen. */}
-      <svg
-        viewBox="0 0 1440 800"
-        preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 -z-10 h-[48%] w-full lg:h-full"
-        aria-hidden="true"
-      >
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="xMaxYMax slice"
+      className={`hero-pulses hero-${view}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {paths.map((d, i) => (
         <path
-          className="hero-sweep"
-          d="M-20 808C560 790 820 420 1460 110V440C1060 470 660 800-20 812Z"
+          key={d}
+          d={d}
+          pathLength={1}
+          style={{
+            animationDelay: `${(-i * 1.37).toFixed(2)}s`,
+            animationDuration: `${3.6 + (i % 4) * 0.7}s`,
+            animationDirection: i % 3 === 1 ? "reverse" : "normal",
+          }}
         />
-      </svg>
-      <div className="wrap grid items-center gap-x-4 gap-y-12 pt-11 pb-14 lg:min-h-[min(calc(100svh-var(--header)),1000px)] lg:grid-cols-[minmax(0,43fr)_minmax(0,57fr)] lg:py-10">
-        <div>
-          <p className="font-semibold text-white">
-            {company.name} · {company.city}
-          </p>
-          <h1 className="display mt-4 text-[clamp(2.5rem,11vw,4.25rem)] text-white lg:mt-6 lg:text-[clamp(2.5rem,3.9vw,5.75rem)]">
-            From one laptop <br className="max-sm:hidden" />
-            to a fully <br className="max-sm:hidden" />
-            <span className="text-sky sm:whitespace-nowrap">
-              connected office.
-            </span>
-          </h1>
-          <p className="mt-5 max-w-[42ch] text-lg leading-relaxed lg:mt-6">
-            We supply and install computers, servers, secure networks, printers
-            and video conferencing systems for businesses and institutions.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#solutions" className="btn btn-bright max-sm:w-full">
-              Explore solutions
-            </a>
-            <a
-              href={company.phone.href}
-              className="btn btn-ghost max-sm:w-full"
-            >
-              <PhoneIcon />
-              Call us
-              <span className="sr-only"> on {company.phone.display}</span>
-            </a>
-          </div>
-        </div>
-        <div className="mx-auto w-full max-w-[820px] lg:max-w-[min(100%,1180px,calc((100svh-var(--header)-72px)*1.26))]">
-          <OfficeExplorer>{scene}</OfficeExplorer>
+      ))}
+    </svg>
+  );
+}
+
+export function Hero() {
+  return (
+    <section className="hero on-dark" data-scene="hero">
+      <div className="hero-picture" data-hero-picture>
+        <picture>
+          <source
+            media="(min-width: 64rem)"
+            srcSet={wide.src}
+            width={wide.width}
+            height={wide.height}
+          />
+          {}
+          <img
+            src={tall.src}
+            width={tall.width}
+            height={tall.height}
+            alt=""
+            fetchPriority="high"
+          />
+        </picture>
+        <Pulses view="wide" />
+        <Pulses view="tall" />
+      </div>
+      <div className="hero-copy wrap" data-hero-copy>
+        <h1 className="display">
+          Your office, <br />
+          fully connected.
+        </h1>
+        <p>
+          Computers, servers, networks and security for businesses and
+          institutions. Supplied and installed by one team in Dehradun.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <AskLink className="btn btn-bright">Request a quote</AskLink>
+          <a href={company.phone.href} className="btn btn-ghost">
+            <PhoneIcon />
+            Call us
+            <span className="sr-only"> on {company.phone.display}</span>
+          </a>
         </div>
       </div>
     </section>
