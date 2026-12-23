@@ -43,7 +43,8 @@ export function Hero({ scene }: { scene: ReactNode }) {
               className="btn btn-ghost max-sm:w-full"
             >
               <PhoneIcon />
-              Call {company.phone.display}
+              Call us
+              <span className="sr-only"> on {company.phone.display}</span>
             </a>
           </div>
         </div>
