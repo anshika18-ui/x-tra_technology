@@ -116,7 +116,7 @@ export function EnquiryForm() {
       onFocus={() => {
         startedAt.current ||= Date.now();
       }}
-      className="relative self-start rounded-md bg-white p-5 text-slate outline-none [scroll-margin-top:24px] sm:p-9"
+      className="relative self-start rounded-md bg-white p-5 text-slate outline-none [scroll-margin-top:24px] sm:p-8"
     >
       <h3
         id="enquiry-title"
@@ -125,15 +125,12 @@ export function EnquiryForm() {
         Request a quote
       </h3>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="mt-5 grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <Field
           id="topic"
           label="Topic"
-          wide
           note={
-            topicIsSuggested
-              ? "Filled in from what you were looking at. Change it if you like."
-              : undefined
+            topicIsSuggested ? "Chosen for you. Change it any time." : undefined
           }
         >
           <span className="relative block">
@@ -176,7 +173,6 @@ export function EnquiryForm() {
         <Text
           id="name"
           label="Your name"
-          wide
           autoComplete="name"
           value={fields.name}
           onChange={set("name")}
@@ -184,7 +180,7 @@ export function EnquiryForm() {
         />
 
         <fieldset className="grid gap-x-4 gap-y-5 sm:col-span-2 sm:grid-cols-2">
-          <legend className="mb-3 text-[0.9375rem]">
+          <legend className="mb-2 text-[0.9375rem]">
             How should we reach you? A phone number or an email is enough.
           </legend>
           <Text
@@ -216,7 +212,7 @@ export function EnquiryForm() {
           <textarea
             id="message"
             name="message"
-            rows={4}
+            rows={3}
             maxLength={limits.message}
             required
             placeholder="For example, we need 12 laptops and a shared printer for our new office."
