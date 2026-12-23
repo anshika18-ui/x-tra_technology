@@ -54,8 +54,7 @@ export const solutions: Solution[] = [
   {
     slug: "laptops-desktops",
     name: "Laptops & desktops",
-    summary:
-      "Dell business laptops and desktop computers for individuals and teams.",
+    summary: "Dell laptops and desktops for individuals and teams.",
     intro:
       "Tell us how many people need a computer and what they do all day. We will suggest suitable models, then supply them and set them up.",
     items: [
@@ -77,8 +76,7 @@ export const solutions: Solution[] = [
   {
     slug: "servers-storage",
     name: "Servers & storage",
-    summary:
-      "Dell servers and storage for shared files and business applications.",
+    summary: "Dell servers and storage for files and applications.",
     intro:
       "A server is a central computer that everyone in the office can rely on. Storage gives your shared files one organised home instead of many separate laptops.",
     items: [
@@ -126,8 +124,7 @@ export const solutions: Solution[] = [
   {
     slug: "cybersecurity",
     name: "Cybersecurity",
-    summary:
-      "Trend Micro protection for devices. Fortinet and Sophos firewalls for networks.",
+    summary: "Fortinet and Sophos firewalls, Trend Micro antivirus.",
     intro:
       "A firewall helps control what enters and leaves your network. Endpoint protection helps keep individual laptops and desktops safe. Most offices need both.",
     items: [
@@ -153,8 +150,7 @@ export const solutions: Solution[] = [
   {
     slug: "printing-scanning",
     name: "Printing & scanning",
-    summary:
-      "Epson printers, scanners and multifunction devices. Brother printers and multifunction devices.",
+    summary: "Epson and Brother printers, and Epson scanners.",
     intro:
       "A multifunction device combines tasks such as printing, scanning and copying, so one machine can serve a whole team. Tell us roughly how much you print and we will help you choose.",
     items: [
@@ -180,8 +176,7 @@ export const solutions: Solution[] = [
   {
     slug: "meeting-rooms",
     name: "Meeting rooms & video walls",
-    summary:
-      "Video conferencing, boardrooms, large displays, projectors and interactive panels.",
+    summary: "Video conferencing, large displays and projectors.",
     intro:
       "We bring the screen, camera, microphones and speakers together so that people in the room and people on the call can see and hear each other.",
     items: [
