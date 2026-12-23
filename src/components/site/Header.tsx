@@ -52,7 +52,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header ref={header} className="header on-dark">
+    <header ref={header} className="header on-blue">
       <div className="flex h-(--header) items-stretch justify-between">
         {/* The logo keeps its white ground, which ends in the logo's own curve. */}
         <a
@@ -98,7 +98,7 @@ export function Header() {
             <PhoneIcon />
             Call
           </a>
-          <AskLink className="btn btn-bright hidden min-h-11! py-2! md:inline-flex">
+          <AskLink className="btn btn-white hidden min-h-11! py-2! md:inline-flex">
             Request a quote
           </AskLink>
           <button
@@ -119,7 +119,7 @@ export function Header() {
         id="mobile-menu"
         aria-label="Menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full bg-navy pb-2 lg:hidden"
+        className="absolute inset-x-0 top-full bg-blue pb-2 lg:hidden"
       >
         <ul className="wrap pt-2">
           {navigation.map((item) => (
@@ -137,7 +137,7 @@ export function Header() {
         <div className="wrap py-5">
           <AskLink
             onClick={() => setMenuOpen(false)}
-            className="btn btn-bright w-full"
+            className="btn btn-white w-full"
           >
             Request a quote
           </AskLink>

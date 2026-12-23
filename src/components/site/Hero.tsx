@@ -34,7 +34,7 @@ function Pulses({ view }: { view: keyof typeof fibres }) {
 
 export function Hero() {
   return (
-    <section className="hero on-dark" data-scene="hero">
+    <section className="hero on-blue" data-scene="hero">
       <div className="hero-picture" data-hero-picture>
         <picture>
           <source
@@ -65,7 +65,7 @@ export function Hero() {
           institutions. Supplied and installed by one team in Dehradun.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <AskLink className="btn btn-bright">Request a quote</AskLink>
+          <AskLink className="btn btn-white">Request a quote</AskLink>
           <a href={company.phone.href} className="btn btn-ghost">
             <PhoneIcon />
             Call us

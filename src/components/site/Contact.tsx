@@ -5,7 +5,7 @@ export function Contact() {
   const { address } = company;
   return (
     <section id="contact" className="contact">
-      <div className="contact-details on-dark">
+      <div className="contact-details on-blue">
         <h2 className="display title">Tell us what you need.</h2>
         <address>
           <a href={company.phone.href} className="contact-phone">
