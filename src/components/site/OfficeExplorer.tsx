@@ -42,7 +42,7 @@ export function OfficeExplorer({ children }: { children: ReactNode }) {
       </div>
 
       <nav aria-label="Explore the office" className="mt-6 sm:mt-0">
-        <p className="mb-3 text-[0.9375rem] sm:absolute sm:bottom-0 sm:left-0 sm:mb-0">
+        <p className="mb-3 font-semibold text-white sm:absolute sm:bottom-0 sm:left-0 sm:mb-0">
           Select an area to explore
         </p>
         <ul className="grid grid-cols-2 gap-2.5 sm:contents">
