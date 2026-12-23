@@ -122,6 +122,7 @@ function Cable({ area, d }: { area: string; d: string }) {
         transform="translate(2 5)"
       />
       <path d={d} className="cable-line" pathLength={1} />
+      <path d={d} className="cable-pulse" pathLength={1} />
     </g>
   );
 }
@@ -174,8 +175,8 @@ export function OfficeScene() {
           [X + 0.4, 0.3, -0.5],
           [0.3, 0.3, -0.5]
         )}
-        fill="#0b2a57"
-        opacity={0.2}
+        fill="#050c18"
+        opacity={0.55}
         style={{ filter: "blur(18px)" }}
       />
       <Box
@@ -472,7 +473,7 @@ export function OfficeScene() {
         stroke="#7f97b8"
         strokeWidth={1.4}
       >
-        <path d="M-220 -122H20L72 -92" />
+        <path d="M-380 -122H20L72 -92" />
         <path d="M420 -60V40L352 92" />
         <path d="M-320 420L-268 304" />
         <path d="M330 440L190 330" />
