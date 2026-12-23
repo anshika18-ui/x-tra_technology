@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ComponentProps,
   type MouseEvent,
   type ReactNode,
@@ -20,19 +19,15 @@ import {
   type SolutionSlug,
 } from "@/data/site";
 
-/** A product someone picked from the brand list, e.g. Fortinet → Firewalls. */
+/** A product someone picked from the brand row, e.g. Fortinet → Firewalls. */
 export type BrandPick = { brand: string; product: BrandProduct };
 
 type Enquiry = {
-  /** The open solution, or null when a phone visitor has closed them all. */
-  open: SolutionSlug | null;
-  isDesktop: boolean;
   pick: BrandPick | null;
   topic: string;
   /** True when a link on the page chose the topic, rather than the visitor. */
   topicIsSuggested: boolean;
-  openSolution: (slug: SolutionSlug, pick?: BrandPick) => void;
-  closeSolution: () => void;
+  chooseSolution: (slug: SolutionSlug, pick?: BrandPick) => void;
   changeTopic: (topic: string) => void;
   ask: (topic?: string) => void;
 };
@@ -45,42 +40,18 @@ export function useEnquiry() {
   return value;
 }
 
-const DESKTOP = "(min-width: 64rem)";
-const subscribeDesktop = (notify: () => void) => {
-  const query = matchMedia(DESKTOP);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-};
-const noSubscription = () => () => {};
-
 const slugFromHash = (hash: string) =>
   solutions.find((s) => `#${s.slug}` === hash)?.slug ?? null;
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {
-  const isDesktop = useSyncExternalStore(
-    subscribeDesktop,
-    () => matchMedia(DESKTOP).matches,
-    () => true
-  );
-  const landingSlug = useSyncExternalStore(
-    noSubscription,
-    () => slugFromHash(location.hash),
-    () => null
-  );
-  // undefined: nothing chosen yet, so follow the address or the default.
-  const [chosen, setChosen] = useState<SolutionSlug | null | undefined>();
   const [pick, setPick] = useState<BrandPick | null>(null);
   const [topic, setTopic] = useState<string>(topics.help);
   const [source, setSource] = useState<"default" | "page" | "visitor">(
     "default"
   );
 
-  const wanted = chosen === undefined ? landingSlug : chosen;
-  const open = wanted ?? (isDesktop ? solutions[0].slug : null);
-
-  const openSolution = useCallback(
+  const chooseSolution = useCallback(
     (slug: SolutionSlug, nextPick?: BrandPick) => {
-      setChosen(slug);
       setPick(nextPick ?? null);
       const suggestion =
         nextPick?.product.topic ?? solutions.find((s) => s.slug === slug)!.name;
@@ -97,21 +68,18 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onHashChange = () => {
       const slug = slugFromHash(location.hash);
-      if (slug) openSolution(slug);
+      if (slug) chooseSolution(slug);
     };
     addEventListener("hashchange", onHashChange);
     return () => removeEventListener("hashchange", onHashChange);
-  }, [openSolution]);
+  }, [chooseSolution]);
 
   const value = useMemo<Enquiry>(
     () => ({
-      open,
-      isDesktop,
       pick,
       topic,
       topicIsSuggested: source === "page",
-      openSolution,
-      closeSolution: () => setChosen(null),
+      chooseSolution,
       changeTopic: (next) => {
         setTopic(next);
         setSource("visitor");
@@ -124,7 +92,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
         goToForm();
       },
     }),
-    [open, isDesktop, pick, topic, source, openSolution]
+    [pick, topic, source, chooseSolution]
   );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
@@ -147,7 +115,7 @@ const isPlainClick = (event: MouseEvent) =>
   event.button === 0 &&
   !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
-/** Opens a solution and takes the visitor to it. A normal link without JS. */
+/** Takes the visitor to a solution. A normal link without JS. */
 export function SolutionLink({
   slug,
   pick,
@@ -168,17 +136,17 @@ export function SolutionLink({
 }
 
 export function useGoToSolution() {
-  const { openSolution } = useEnquiry();
+  const { chooseSolution } = useEnquiry();
   return useCallback(
     (slug: SolutionSlug, pick?: BrandPick) => {
-      // Lay out the opened panel first, so the scroll lands in the right place.
-      flushSync(() => openSolution(slug, pick));
+      // Apply the brand first, so the scroll lands in the right place.
+      flushSync(() => chooseSolution(slug, pick));
       history.pushState(null, "", `#${slug}`);
-      const row = document.getElementById(slug);
-      row?.scrollIntoView();
-      row?.querySelector("button")?.focus({ preventScroll: true });
+      const solution = document.getElementById(slug);
+      solution?.scrollIntoView();
+      solution?.focus({ preventScroll: true });
     },
-    [openSolution]
+    [chooseSolution]
   );
 }
 

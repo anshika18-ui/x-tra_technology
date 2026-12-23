@@ -36,3 +36,9 @@ export const ArrowIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </Icon>
 );
+export const PlusIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M5 12h14" />
+    <path className="plus-bar" d="M12 5v14" />
+  </Icon>
+);

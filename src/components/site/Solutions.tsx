@@ -1,167 +1,146 @@
 "use client";
 
-import { type CSSProperties, type ReactNode } from "react";
-import { flushSync } from "react-dom";
-import {
-  solutions,
-  topics,
-  type Solution,
-  type SolutionSlug,
-} from "@/data/site";
-import { AskLink, useEnquiry } from "./EnquiryProvider";
+import Image, { type StaticImageData } from "next/image";
+import { useEffect, useRef, useState } from "react";
+import computers from "@/assets/renders/computers.webp";
+import meeting from "@/assets/renders/meeting.webp";
+import network from "@/assets/renders/network.webp";
+import printing from "@/assets/renders/printing.webp";
+import security from "@/assets/renders/security.webp";
+import servers from "@/assets/renders/servers.webp";
+import { solutions, type Solution, type SolutionSlug } from "@/data/site";
+import { AskLink, SolutionLink, useEnquiry } from "./EnquiryProvider";
+import { ArrowIcon, PlusIcon } from "./icons";
 
-export function Solutions({ art }: { art: Record<SolutionSlug, ReactNode> }) {
-  const { open, isDesktop, openSolution, closeSolution } = useEnquiry();
+const pictures: Record<SolutionSlug, StaticImageData> = {
+  "laptops-desktops": computers,
+  "servers-storage": servers,
+  "networking-fibre": network,
+  cybersecurity: security,
+  "printing-scanning": printing,
+  "meeting-rooms": meeting,
+};
 
-  function toggle(slug: SolutionSlug, row: HTMLElement) {
-    const isOpen = open === slug;
-    // On desktop the detail pane always shows one solution.
-    if (isOpen && isDesktop) return;
-    const before = row.getBoundingClientRect().top;
-    flushSync(() => (isOpen ? closeSolution() : openSolution(slug)));
-    history.replaceState(null, "", `#${slug}`);
-    // Closing a panel higher up must not move the row under the finger.
-    const shift = row.getBoundingClientRect().top - before;
-    if (shift) scrollBy({ top: shift, behavior: "instant" });
-  }
+export function Solutions() {
+  const [active, setActive] = useState(0);
+  const list = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLUListElement>(null);
+
+  // The solution crossing the middle of the screen owns the picture.
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting)
+            setActive(solutions.findIndex((s) => s.slug === entry.target.id));
+      },
+      { rootMargin: "-50% 0px -50%" }
+    );
+    for (const article of list.current?.children ?? []) seen.observe(article);
+    return () => seen.disconnect();
+  }, []);
+
+  // On phones the bar scrolls sideways: keep the current name in view.
+  useEffect(() => {
+    const row = bar.current;
+    const item = row?.children[active] as HTMLElement | undefined;
+    if (!row || !item) return;
+    row.scrollTo({
+      left: item.offsetLeft - (row.clientWidth - item.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
 
   return (
-    <section id="solutions" className="bg-white">
-      <div className="solutions-screen py-16 lg:pt-0 lg:pb-24">
-        <div className="solutions-head wrap">
-          <h2 className="display title">
-            What do you need for your workplace?
-          </h2>
-        </div>
-
-        <ul className="solutions mt-8 lg:mt-0">
-          {solutions.map((solution, i) => {
-            const isOpen = open === solution.slug;
-            return (
-              <li key={solution.slug}>
-                <h3
-                  id={solution.slug}
-                  className="solution-row"
-                  data-open={isOpen || undefined}
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`${solution.slug}-detail`}
-                    aria-disabled={(isOpen && isDesktop) || undefined}
-                    onClick={(e) =>
-                      toggle(solution.slug, e.currentTarget.parentElement!)
-                    }
-                    className="group flex h-full min-h-22 w-full items-center gap-5 px-(--gutter) py-4 text-left lg:min-h-0 lg:py-2 lg:pr-7"
-                  >
-                    <span className="grow">
-                      <span className="solution-name">{solution.name}</span>
-                      <span className="mt-1 solution-summary">
-                        {solution.summary}
-                      </span>
-                    </span>
-                    <Expand open={isOpen} />
-                  </button>
-                </h3>
-                <div
-                  id={`${solution.slug}-detail`}
-                  hidden={!isOpen}
-                  className="solution-panel"
-                >
-                  <Detail solution={solution} art={art[solution.slug]} />
-                </div>
-              </li>
-            );
-          })}
-          <li></li>
+    <section id="solutions" className="solutions">
+      <h2 className="sr-only">What we supply</h2>
+      <nav aria-label="Solutions" className="solution-bar">
+        <ul ref={bar}>
+          {solutions.map((solution, i) => (
+            <li key={solution.slug}>
+              <SolutionLink
+                slug={solution.slug}
+                aria-current={active === i ? "true" : undefined}
+              >
+                {solution.short}
+              </SolutionLink>
+            </li>
+          ))}
         </ul>
+      </nav>
+      <div className="solution-columns">
+        <div ref={list}>
+          {solutions.map((solution) => (
+            <Article key={solution.slug} solution={solution} />
+          ))}
+        </div>
+        <div className="solution-stage" aria-hidden="true">
+          <div>
+            {solutions.map((solution, i) => (
+              <Image
+                key={solution.slug}
+                src={pictures[solution.slug]}
+                alt=""
+                data-state={
+                  i === active ? "on" : i < active ? "before" : "after"
+                }
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function Expand({ open }: { open: boolean }) {
-  return (
-    <span aria-hidden="true" className="solution-toggle">
-      <svg
-        viewBox="0 0 20 20"
-        width={18}
-        height={18}
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-      >
-        <path d="M4 10h12" />
-        <path
-          d="M10 4v12"
-          className={`origin-center transition-transform duration-200 ${open ? "scale-y-0" : ""}`}
-        />
-      </svg>
-    </span>
-  );
-}
-
-function Detail({ solution, art }: { solution: Solution; art: ReactNode }) {
+function Article({ solution }: { solution: Solution }) {
   const { pick } = useEnquiry();
-  const picked = pick?.product.solution === solution.slug ? pick : null;
-  const enquiries = picked
-    ? [
-        {
-          label: `Ask about ${picked.product.topic}`,
-          topic: picked.product.topic,
-        },
-        // Keep the other kinds of equipment within reach.
-        ...solution.enquiries
-          .filter(
-            (e) =>
-              !picked.product.label
-                .toLowerCase()
-                .includes(e.topic.toLowerCase())
-          )
-          .slice(0, 1),
-      ]
-    : solution.enquiries;
-
+  const chosen = pick?.product.solution === solution.slug ? pick : null;
   return (
-    <div className="solution-detail pb-9 lg:pb-0">
-      <div className="solution-art" data-solution={solution.slug}>
-        {art}
-      </div>
-      <div className="px-(--gutter) pt-7 lg:pt-6 lg:pl-10">
-        <p className="max-w-[72ch] text-[1.0625rem] leading-relaxed font-medium text-ink">
-          {solution.intro}
-        </p>
-        <dl className="mt-5 grid gap-x-10 gap-y-5 lg:mt-4 lg:gap-y-3 sm:grid-cols-2">
+    <article
+      id={solution.slug}
+      tabIndex={-1}
+      aria-labelledby={`${solution.slug}-title`}
+      className="solution"
+    >
+      <Image
+        src={pictures[solution.slug]}
+        alt={solution.image}
+        className="solution-inline"
+      />
+      <div className="solution-copy">
+        <h3 id={`${solution.slug}-title`} className="display">
+          {solution.name}
+        </h3>
+        <p className="lead">{solution.summary}</p>
+        <ul className="solution-items">
           {solution.items.map((item) => (
-            <div key={item.name}>
-              <dt className="font-bold text-ink">{item.name}</dt>
-              <dd className="text-[0.9375rem] leading-normal">{item.text}</dd>
-            </div>
+            <li key={item.name}>
+              <details name={solution.slug}>
+                <summary>
+                  {item.name}
+                  <PlusIcon />
+                </summary>
+                <p>
+                  {item.text}{" "}
+                  <AskLink topic={item.topic} className="link">
+                    Ask about this
+                    <span className="sr-only">: {item.name}</span>
+                  </AskLink>
+                </p>
+              </details>
+            </li>
           ))}
-          {solution.brands.length > 0 && (
-            <div>
-              <dt className="font-bold text-ink">
-                {solution.brands.length > 1 ? "Brands" : "Brand"}
-              </dt>
-              <dd className="text-[0.9375rem] leading-normal">
-                {solution.brands.join(", ")}
-              </dd>
-            </div>
-          )}
-        </dl>
-        <div className="mt-6 flex flex-wrap lg:mt-5 items-center gap-3">
-          {enquiries.map((enquiry, i) => (
-            <AskLink
-              key={enquiry.topic}
-              topic={enquiry.topic}
-              className={`btn max-sm:w-full ${i ? "btn-line" : "btn-primary"}`}
-            >
-              {enquiry.label}
-            </AskLink>
-          ))}
-        </div>
+        </ul>
+        <AskLink
+          topic={chosen?.product.topic ?? solution.name}
+          className="btn btn-primary"
+        >
+          {chosen ? `Ask about ${chosen.product.topic}` : "Get a quote"}
+          {!chosen && <span className="sr-only"> for {solution.name}</span>}
+          <ArrowIcon />
+        </AskLink>
       </div>
-    </div>
+    </article>
   );
 }
