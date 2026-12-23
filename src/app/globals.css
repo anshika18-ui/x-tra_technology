@@ -3,16 +3,14 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
+  /* The blue in the logo. It leads the page; everything else supports it. */
   --color-blue: #1970e3;
   --color-deep: #105cc5;
   --color-deeper: #0c4a9f;
-  --color-sky: #8cc0ff;
-  --color-navy: #04122b;
   --color-ink: #0a1a33;
   --color-slate: #46566d;
-  --color-mist: #c3d3e8;
-  --color-pale: #eef3fa;
-  --color-rule: #d5dfeb;
+  --color-pale: #e4effd;
+  --color-rule: #cfdff3;
   --color-field: #8294ab;
   --color-error: #b42318;
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
@@ -61,8 +59,8 @@
     outline: 3px solid var(--color-blue);
     outline-offset: 3px;
   }
-  .on-dark {
-    color: var(--color-mist);
+  .on-blue {
+    color: #fff;
     & h1,
     & h2,
     & h3 {
@@ -126,27 +124,26 @@
     }
   }
   .btn-primary {
-    background: var(--color-deep);
-    color: #fff;
-    &:hover {
-      background: var(--color-ink);
-    }
-  }
-  .btn-bright {
     background: var(--color-blue);
     color: #fff;
     &:hover {
-      background: #fff;
-      color: var(--color-ink);
+      background: var(--color-deeper);
+    }
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-deep);
+    &:hover {
+      background: #d5e6fd;
     }
   }
   .btn-ghost {
-    border: 1.5px solid rgb(195 211 232 / 0.55);
+    border: 1.5px solid rgb(255 255 255 / 0.65);
     color: #fff;
     &:hover {
       border-color: #fff;
       background: #fff;
-      color: var(--color-ink);
+      color: var(--color-deep);
     }
   }
   .link {
@@ -200,8 +197,7 @@
   z-index: 30;
   top: 0;
   margin-bottom: calc(var(--header) * -1);
-  background: rgb(4 18 43 / 0.96);
-  backdrop-filter: blur(14px);
+  background: var(--color-blue);
 }
 .nav-link {
   position: relative;
@@ -218,7 +214,7 @@
     bottom: 0;
     left: 18px;
     height: 3px;
-    background: var(--color-sky);
+    background: #fff;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 350ms var(--ease);
@@ -237,7 +233,7 @@
   overflow: clip;
   min-height: max(100svh, 640px);
   flex-direction: column;
-  background: var(--color-navy);
+  background: var(--color-blue);
 }
 .hero-picture {
   position: absolute;
@@ -487,7 +483,7 @@
 
 .office {
   position: relative;
-  background: var(--color-navy);
+  background: var(--color-blue);
 }
 .office-stage {
   position: relative;
@@ -515,17 +511,17 @@
   --drawn: 1;
 }
 .cable-glow {
-  stroke: #2b80ff;
-  stroke-opacity: 0.34;
+  stroke: #8ec4ff;
+  stroke-opacity: 0.42;
   stroke-width: 26;
 }
 .cable-core {
-  stroke: #9accff;
-  stroke-width: 6.5;
+  stroke: #e6f2ff;
+  stroke-width: 7;
 }
 .office-frame .cable-data {
   stroke: #fff;
-  stroke-width: 9;
+  stroke-width: 14;
   stroke-dasharray: 0.05 1.2;
   stroke-dashoffset: 0.06;
   opacity: 0;
@@ -549,7 +545,7 @@
     bottom: 8px;
     left: 8px;
     height: 2px;
-    background: var(--color-sky);
+    background: #fff;
     transform-origin: left;
     transition: transform 350ms var(--ease);
   }
@@ -566,7 +562,7 @@
 .office-copy {
   padding-block: 40px 56px;
   & h2 {
-    color: var(--color-sky);
+    color: #fff;
     font-size: 1.0625rem;
     font-weight: 620;
   }
@@ -624,6 +620,7 @@
       clamp(100cqw - var(--w), 50cqw - var(--w) * var(--f), 0px)
     );
     transition: transform 1100ms var(--ease);
+    mask-image: linear-gradient(#000 78%, transparent);
   }
   .office[data-step="1"] .office-frame {
     --f: var(--f1);
@@ -638,7 +635,7 @@
     --f: var(--f4);
   }
   .office-frame > img {
-    filter: brightness(0.5);
+    filter: brightness(0.72);
   }
   [data-light] {
     opacity: 0;
@@ -712,9 +709,9 @@
       width: 100%;
       height: 3px;
       background:
-        linear-gradient(var(--color-sky), var(--color-sky)) no-repeat 0 0 /
-          calc(var(--fill, 0) * 100%) 100%,
-        rgb(195 211 232 / 0.28);
+        linear-gradient(#fff, #fff) no-repeat 0 0 / calc(var(--fill, 0) * 100%)
+          100%,
+        rgb(255 255 255 / 0.32);
       transition: height 200ms;
     }
     & button:hover i {
@@ -741,6 +738,7 @@
       top: var(--header);
       height: calc(var(--w) * 1160 / 2560);
       margin: 0;
+      mask-image: none;
     }
     .office-copy {
       position: relative;
@@ -869,7 +867,7 @@
   position: relative;
   overflow: clip;
   height: clamp(220px, 58vw, 420px);
-  background: var(--color-navy);
+  background: var(--color-blue);
   & img {
     position: absolute;
     inset: -9% 0;
@@ -963,7 +961,7 @@
   background: #fff;
 }
 .contact-details {
-  background: var(--color-navy);
+  background: var(--color-blue);
   padding: 56px var(--gutter);
   & address {
     margin-top: 32px;
@@ -980,9 +978,11 @@
   font-weight: 620;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  transition: color 200ms;
+  transition: opacity 200ms;
   &:hover {
-    color: var(--color-sky);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
   }
 }
 .contact-link {
@@ -992,7 +992,7 @@
   color: #fff;
   font-weight: 560;
   text-decoration: underline;
-  text-decoration-color: rgb(140 192 255 / 0.6);
+  text-decoration-color: rgb(255 255 255 / 0.6);
   text-underline-offset: 5px;
   transition: text-decoration-color 200ms;
   &:hover {
