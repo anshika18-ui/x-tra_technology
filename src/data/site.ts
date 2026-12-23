@@ -1,6 +1,6 @@
 /**
  * Everything the business is likely to edit lives in this file: contact
- * details, solutions, brands, the example setup and enquiry topics.
+ * details, solutions, brands, the connected office and enquiry topics.
  * Change it, run `npm run build`, and upload the new `out` folder.
  */
 
@@ -34,183 +34,212 @@ export type SolutionSlug =
   | "printing-scanning"
   | "meeting-rooms";
 
-export type Enquiry = { label: string; topic: string };
-
 export type Solution = {
   /** Also the shareable link: /#laptops-desktops */
   slug: SolutionSlug;
   name: string;
+  /** Short name for the bar above the solutions. */
+  short: string;
   summary: string;
-  intro: string;
-  /** What is supplied, in the buyer's words. */
-  items: { name: string; text: string }[];
-  /** Leave empty to hide the line. */
-  brands: string[];
-  enquiries: Enquiry[];
+  /** What is supplied. `text` stays folded away until someone asks for it. */
+  items: { name: string; text: string; topic: string }[];
+  /** Describes the picture for people who cannot see it. */
+  image: string;
 };
 
 export const solutions: Solution[] = [
   {
     slug: "laptops-desktops",
     name: "Laptops & desktops",
-    summary: "Dell laptops and desktops for individuals and teams.",
-    intro:
-      "Tell us how many people need a computer and what they do all day. We will suggest suitable models, then supply them and set them up.",
+    short: "Computers",
+    summary:
+      "Dell computers for every person and every desk, set up and ready.",
+    image: "A desktop computer, monitor, keyboard and laptop",
     items: [
       {
         name: "Laptops",
         text: "For people who move between desks, meetings and home.",
+        topic: "Laptops",
       },
       {
         name: "Desktops",
         text: "For fixed workstations, front desks and computer labs.",
+        topic: "Desktops",
       },
-    ],
-    brands: ["Dell Technologies"],
-    enquiries: [
-      { label: "Ask about laptops", topic: "Laptops" },
-      { label: "Ask about desktops", topic: "Desktops" },
     ],
   },
   {
     slug: "servers-storage",
     name: "Servers & storage",
-    summary: "Dell servers and storage for files and applications.",
-    intro:
-      "A server is a central computer that everyone in the office can rely on. Storage gives your shared files one organised home instead of many separate laptops.",
+    short: "Servers",
+    summary: "Dell servers that give shared files and applications one home.",
+    image: "A stack of rack servers with one pulled forward",
     items: [
       {
         name: "Servers",
         text: "Run accounting, billing and other applications your team shares.",
+        topic: "Servers",
       },
       {
         name: "Storage",
         text: "Keep files in one place, with space to add more later.",
+        topic: "Storage",
       },
-    ],
-    brands: ["Dell Technologies"],
-    enquiries: [
-      { label: "Ask about servers", topic: "Servers" },
-      { label: "Ask about storage", topic: "Storage" },
     ],
   },
   {
     slug: "networking-fibre",
     name: "Networking & fibre",
-    summary: "Office networks, fibre links, cabling and connectors.",
-    intro:
-      "The network joins your computers, printers and internet connection. Good cabling is easy to forget, and that is the point of it.",
+    short: "Networking",
+    summary: "Switches, fibre and cabling that reach every desk and device.",
+    image: "Two network switches joined by blue and white cables",
     items: [
       {
         name: "Office networks",
         text: "Switches and cabling that reach every desk and shared device.",
+        topic: "Office network",
       },
       {
         name: "Fibre links",
         text: "For longer runs, such as between floors or buildings.",
+        topic: "Fibre links",
       },
       {
         name: "Cables & connectors",
         text: "Supplied for new work or to extend what you already have.",
+        topic: "Cables & connectors",
       },
-    ],
-    brands: ["D-Link"],
-    enquiries: [
-      { label: "Ask about an office network", topic: "Office network" },
-      { label: "Ask about fibre and cabling", topic: "Fibre & cabling" },
     ],
   },
   {
     slug: "cybersecurity",
     name: "Cybersecurity",
-    summary: "Fortinet and Sophos firewalls, Trend Micro antivirus.",
-    intro:
-      "A firewall helps control what enters and leaves your network. Endpoint protection helps keep individual laptops and desktops safe. Most offices need both.",
+    short: "Cybersecurity",
+    summary: "Protection where the internet enters, and on every computer.",
+    image: "A firewall connected to the network, beside a laptop",
     items: [
       {
         name: "Firewalls",
         text: "Fortinet and Sophos appliances that sit between your office and the internet.",
+        topic: "Firewalls",
       },
       {
-        name: "Endpoint protection",
+        name: "Antivirus & endpoint protection",
         text: "Trend Micro antivirus and endpoint security, installed on each computer.",
+        topic: "Endpoint protection",
       },
       {
         name: "Monitoring & response",
-        text: "For larger IT teams, tools that collect security alerts (SIEM) and help automate the response (SOAR).",
+        text: "For larger IT teams: tools that collect security alerts (SIEM) and help automate the response (SOAR).",
+        topic: "Security monitoring & response",
       },
-    ],
-    brands: ["Trend Micro", "Fortinet", "Sophos"],
-    enquiries: [
-      { label: "Ask about firewalls", topic: "Firewalls" },
-      { label: "Ask about endpoint protection", topic: "Endpoint protection" },
     ],
   },
   {
     slug: "printing-scanning",
     name: "Printing & scanning",
-    summary: "Epson and Brother printers, and Epson scanners.",
-    intro:
-      "A multifunction device combines tasks such as printing, scanning and copying, so one machine can serve a whole team. Tell us roughly how much you print and we will help you choose.",
+    short: "Printing",
+    summary: "Epson and Brother machines that print, scan and copy.",
+    image: "A multifunction printer with paper in its trays",
     items: [
       {
         name: "Printers",
         text: "Epson and Brother, for a single desk or a shared corner.",
+        topic: "Printers",
       },
       {
         name: "Multifunction devices",
-        text: "Epson and Brother machines that print, scan and copy.",
+        text: "One Epson or Brother machine that prints, scans and copies for a whole team.",
+        topic: "Multifunction devices",
       },
       {
         name: "Scanners",
         text: "Epson scanners for turning paper records into files.",
+        topic: "Scanners",
       },
-    ],
-    brands: ["Epson", "Brother"],
-    enquiries: [
-      { label: "Ask about printers", topic: "Printers" },
-      { label: "Ask about scanners", topic: "Scanners" },
     ],
   },
   {
     slug: "meeting-rooms",
-    name: "Meeting rooms & video walls",
-    summary: "Video conferencing, large displays and projectors.",
-    intro:
-      "We bring the screen, camera, microphones and speakers together so that people in the room and people on the call can see and hear each other.",
+    name: "Meeting rooms & displays",
+    short: "Meeting rooms",
+    summary: "Screens, cameras and sound, planned as one system.",
+    image: "A large meeting room display with a camera and speaker bar",
     items: [
       {
-        name: "Audio & video conferencing",
+        name: "Video conferencing",
         text: "Cameras, microphones and speakers matched to the size of the room.",
+        topic: "Video conferencing",
       },
       {
-        name: "Boardroom integration",
-        text: "Screens, sound and connections planned as one system.",
+        name: "Boardrooms",
+        text: "Screens, sound and connections planned together.",
+        topic: "Boardroom",
       },
       {
         name: "Video walls & large displays",
         text: "For receptions, control rooms and auditoriums.",
+        topic: "Video walls & displays",
       },
       {
         name: "Projectors & interactive boards",
         text: "Projectors, interactive whiteboards and touch panels for teaching and presenting.",
+        topic: "Projectors & interactive boards",
       },
-    ],
-    brands: [],
-    enquiries: [
-      { label: "Ask about video conferencing", topic: "Video conferencing" },
-      { label: "Ask about displays", topic: "Video walls & displays" },
     ],
   },
 ];
 
-/** The four labelled controls on the office illustration. */
-export const sceneAreas = [
-  { id: "computers", label: "Computers", solution: "laptops-desktops" },
-  { id: "network", label: "Network", solution: "networking-fibre" },
-  { id: "printing", label: "Printing", solution: "printing-scanning" },
-  { id: "meeting", label: "Meeting rooms", solution: "meeting-rooms" },
-] as const satisfies { id: string; label: string; solution: SolutionSlug }[];
+export type Device =
+  | "firewall"
+  | "switch"
+  | "server"
+  | "laptop"
+  | "monitor"
+  | "printer"
+  | "meeting";
+
+/**
+ * The connected office, one connection at a time. `devices` light up at that
+ * step; the label is a link to the matching solution.
+ */
+export const officeSteps: {
+  title: string;
+  text: string;
+  devices: { id: Device; label?: string; solution?: SolutionSlug }[];
+}[] = [
+  {
+    title: "The internet arrives",
+    text: "A firewall checks what comes in and what goes out.",
+    devices: [{ id: "firewall", label: "Firewall", solution: "cybersecurity" }],
+  },
+  {
+    title: "One switch shares it",
+    text: "Every desk, printer and room gets its own wired connection.",
+    devices: [{ id: "switch", label: "Switch", solution: "networking-fibre" }],
+  },
+  {
+    title: "Files get one home",
+    text: "A server keeps shared files and applications in one place.",
+    devices: [{ id: "server", label: "Server", solution: "servers-storage" }],
+  },
+  {
+    title: "People get to work",
+    text: "Computers and printers join the same protected network.",
+    devices: [
+      { id: "laptop" },
+      { id: "monitor", label: "Computers", solution: "laptops-desktops" },
+      { id: "printer", label: "Printer", solution: "printing-scanning" },
+    ],
+  },
+  {
+    title: "Rooms join the call",
+    text: "Screen, camera and sound run on the same network.",
+    devices: [
+      { id: "meeting", label: "Meeting room", solution: "meeting-rooms" },
+    ],
+  },
+];
 
 export type BrandProduct = {
   label: string;
@@ -220,13 +249,10 @@ export type BrandProduct = {
 };
 export const brands: {
   name: string;
-  /** The brand's own colour, used as an accent on its tile. */
-  color: string;
   products: BrandProduct[];
 }[] = [
   {
     name: "Dell Technologies",
-    color: "#007db8",
     products: [
       {
         label: "Laptops & desktops",
@@ -242,7 +268,6 @@ export const brands: {
   },
   {
     name: "Fortinet",
-    color: "#da291c",
     products: [
       {
         label: "Firewalls",
@@ -253,7 +278,6 @@ export const brands: {
   },
   {
     name: "Sophos",
-    color: "#2006f7",
     products: [
       {
         label: "Firewalls",
@@ -264,7 +288,6 @@ export const brands: {
   },
   {
     name: "Trend Micro",
-    color: "#d71920",
     products: [
       {
         label: "Antivirus & endpoint security",
@@ -275,7 +298,6 @@ export const brands: {
   },
   {
     name: "Epson",
-    color: "#003399",
     products: [
       {
         label: "Printers & multifunction",
@@ -291,7 +313,6 @@ export const brands: {
   },
   {
     name: "Brother",
-    color: "#1535a3",
     products: [
       {
         label: "Printers & multifunction",
@@ -316,7 +337,7 @@ export const topicGroups: { label: string; options: string[] }[] = [
     label: s.name,
     options: [
       s.name,
-      ...s.enquiries.map((e) => e.topic),
+      ...s.items.map((item) => item.topic),
       ...brands.flatMap((b) =>
         b.products.filter((p) => p.solution === s.slug).map((p) => p.topic)
       ),
@@ -328,19 +349,19 @@ export const topicGroups: { label: string; options: string[] }[] = [
 export const processSteps = [
   {
     name: "Discuss requirements",
-    text: "What you need, how many people it is for and what you already have.",
+    text: "What you need, for how many people, and what you already have.",
   },
   {
     name: "Design and propose",
-    text: "A setup that fits the space, with the equipment listed in a proposal.",
+    text: "A setup that fits, with every item listed in a proposal.",
   },
   {
     name: "Supply and install",
-    text: "We bring the equipment, connect it and get it working together.",
+    text: "We bring it, connect it and get it working together.",
   },
   {
     name: "Assist and train",
-    text: "On-site assistance and training, so your team can use it with confidence.",
+    text: "On-site help and training, so your team is confident using it.",
   },
 ];
 
