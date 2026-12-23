@@ -224,9 +224,15 @@ export type BrandProduct = {
   /** Used as the enquiry topic and in "Ask about …". */
   topic: string;
 };
-export const brands: { name: string; products: BrandProduct[] }[] = [
+export const brands: {
+  name: string;
+  /** The brand's own colour, used as an accent on its tile. */
+  color: string;
+  products: BrandProduct[];
+}[] = [
   {
     name: "Dell Technologies",
+    color: "#007db8",
     products: [
       {
         label: "Laptops & desktops",
@@ -242,6 +248,7 @@ export const brands: { name: string; products: BrandProduct[] }[] = [
   },
   {
     name: "Fortinet",
+    color: "#da291c",
     products: [
       {
         label: "Firewalls",
@@ -252,6 +259,7 @@ export const brands: { name: string; products: BrandProduct[] }[] = [
   },
   {
     name: "Sophos",
+    color: "#2006f7",
     products: [
       {
         label: "Firewalls",
@@ -262,6 +270,7 @@ export const brands: { name: string; products: BrandProduct[] }[] = [
   },
   {
     name: "Trend Micro",
+    color: "#d71920",
     products: [
       {
         label: "Antivirus & endpoint security",
@@ -272,6 +281,7 @@ export const brands: { name: string; products: BrandProduct[] }[] = [
   },
   {
     name: "Epson",
+    color: "#003399",
     products: [
       {
         label: "Printers & multifunction",
@@ -287,6 +297,7 @@ export const brands: { name: string; products: BrandProduct[] }[] = [
   },
   {
     name: "Brother",
+    color: "#1535a3",
     products: [
       {
         label: "Printers & multifunction",

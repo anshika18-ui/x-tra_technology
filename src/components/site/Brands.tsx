@@ -1,54 +1,83 @@
+import Image, { type StaticImageData } from "next/image";
+import type { CSSProperties } from "react";
+import brother from "@/assets/brands/brother.svg";
+import dell from "@/assets/brands/dell.svg";
+import epson from "@/assets/brands/epson.svg";
+import fortinet from "@/assets/brands/fortinet.svg";
+import sophos from "@/assets/brands/sophos.png";
+import trendMicro from "@/assets/brands/trend-micro.svg";
 import { brands, otherBrands } from "@/data/site";
 import { SolutionLink } from "./EnquiryProvider";
 import { ArrowIcon } from "./icons";
 
+/** `wordmark` logos already spell the name; the others get it set beside them. */
+const logos: Record<
+  string,
+  { src: StaticImageData; size: string; wordmark?: boolean }
+> = {
+  "Dell Technologies": { src: dell, size: "h-18 w-18 lg:h-22 lg:w-22" },
+  Fortinet: { src: fortinet, size: "h-13 w-auto lg:h-15" },
+  Sophos: { src: sophos, size: "h-15 w-auto lg:h-18" },
+  "Trend Micro": { src: trendMicro, size: "h-16 w-16 lg:h-20 lg:w-20" },
+  Epson: { src: epson, size: "h-auto w-40 lg:w-48", wordmark: true },
+  Brother: { src: brother, size: "h-auto w-40 lg:w-48", wordmark: true },
+};
+
 export function Brands() {
   return (
-    <section id="brands" className="border-t border-rule bg-white">
-      <div className="wrap py-16 lg:py-24">
-        <div className="grid items-end gap-x-16 gap-y-4 lg:grid-cols-[5fr_7fr]">
-          <h2 className="display text-[2.125rem] lg:text-[3.25rem]">
-            Brands we work with
-          </h2>
-          <p className="max-w-[52ch] lg:pb-1.5">
+    <section id="brands" className="brand-wall">
+      <div className="brand-intro on-blue">
+        <h2 className="display title text-white">Brands we work with</h2>
+        <div className="mt-6 xl:mt-auto">
+          <p className="max-w-[36ch] text-lg">
             Already know what you want? Pick a product and we will take you to
             it, then carry the brand into your enquiry.
           </p>
+          <p className="mt-5 font-bold">We also work with {otherBrands}.</p>
         </div>
-
-        <ul className="mt-9 grid sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {brands.map((brand) => (
+      </div>
+      <ul className="contents">
+        {brands.map((brand) => {
+          const logo = logos[brand.name];
+          return (
             <li
               key={brand.name}
-              className="border-t border-rule py-6 sm:pr-8 lg:py-8"
+              className="brand-tile"
+              style={{ "--brand": brand.color } as CSSProperties}
             >
-              <h3 className="text-[1.625rem] leading-tight font-bold tracking-[-0.03em] lg:text-[2rem]">
-                {brand.name}
+              <h3 className="flex min-h-22 items-center gap-4">
+                <Image
+                  src={logo.src}
+                  alt={logo.wordmark ? brand.name : ""}
+                  className={`shrink-0 ${logo.size}`}
+                />
+                {!logo.wordmark && (
+                  <span className="text-[1.625rem] leading-[1.05] font-bold tracking-[-0.03em] 2xl:text-[2rem]">
+                    {brand.name}
+                  </span>
+                )}
               </h3>
-              <ul className="mt-2">
+              <ul className="mt-4 lg:mt-auto lg:pt-6">
                 {brand.products.map((product) => (
                   <li key={product.topic}>
                     <SolutionLink
                       slug={product.solution}
                       pick={{ brand: brand.name, product }}
-                      className="group inline-flex min-h-11 items-center gap-2 font-semibold text-deep"
+                      className="brand-product"
                     >
-                      <span className="sr-only">{brand.name} </span>
-                      <span className="underline decoration-[#9fc3f3] decoration-[1.5px] underline-offset-5 transition-colors group-hover:decoration-current">
+                      <span>
+                        <span className="sr-only">{brand.name} </span>
                         {product.label}
                       </span>
-                      <ArrowIcon className="transition-transform group-hover:translate-x-1" />
+                      <ArrowIcon />
                     </SolutionLink>
                   </li>
                 ))}
               </ul>
             </li>
-          ))}
-        </ul>
-        <p className="border-t border-rule pt-6">
-          We also work with {otherBrands}.
-        </p>
-      </div>
+          );
+        })}
+      </ul>
     </section>
   );
 }
