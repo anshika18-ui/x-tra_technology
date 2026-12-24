@@ -57,3 +57,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private mail settings
+server/cpanel-mail/private/config.php
