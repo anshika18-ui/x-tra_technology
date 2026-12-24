@@ -44,15 +44,15 @@ positions traced from the pictures, so replace the two together.
 ## Put it online (GoDaddy cPanel)
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the real address if it is not
-   `https://www.xtratechnology.com` (copy `.env.example` to `.env.local`).
+   `https://xtratechnology.com` (copy `.env.example` to `.env.local`).
 2. Run `npm run build`.
 3. In cPanel > File Manager, upload **the contents of `out/`** into
    `public_html`. Upload nothing else from this project.
 
 ## Enquiries
 
-**As delivered:** the form opens a filled-in draft in the visitor's own email
-app, and they press send. "Copy enquiry" covers people without one. Nothing is
+**As delivered:** on a computer the form opens a filled-in Gmail message in a
+new tab. On a phone it opens the phone's email app. The visitor presses send. "Copy enquiry" covers people without one. Nothing is
 sent by the website itself.
 
 **Optional: send from the website.** `server/cpanel-mail` holds a PHP handler
