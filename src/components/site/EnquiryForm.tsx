@@ -10,6 +10,7 @@ type Status =
   | {
       kind: "drafted" | "copied" | "copy-failed";
       mailto: string;
+      gmail: string | null;
       text: string;
     };
 
@@ -60,7 +61,15 @@ export function EnquiryForm() {
   function openDraft() {
     const draft = compose(fields, topic);
     setStatus({ kind: "drafted", ...draft });
-    window.location.href = draft.mailto;
+    // Phones hand the draft to their email app, because Gmail's website does
+    // not open a filled-in message there.
+    if (!draft.gmail || matchMedia("(pointer: coarse)").matches) {
+      window.location.href = draft.mailto;
+      return;
+    }
+    const tab = window.open(draft.gmail, "_blank");
+    if (tab) tab.opener = null;
+    else window.location.href = draft.gmail;
   }
 
   async function copy() {
@@ -183,12 +192,11 @@ export function EnquiryForm() {
 
         <fieldset className="grid gap-x-10 gap-y-6 sm:col-span-2 sm:grid-cols-2">
           <legend className="sr-only">
-            Phone or email, whichever suits you
+            How to reach you. Fill in at least one.
           </legend>
           <Text
             id="phone"
-            label="Phone"
-            hint="or email"
+            label="Phone number"
             type="tel"
             autoComplete="tel"
             value={fields.phone}
@@ -197,8 +205,7 @@ export function EnquiryForm() {
           />
           <Text
             id="email"
-            label="Email"
-            hint="or phone"
+            label="Email address"
             type="email"
             autoComplete="email"
             value={fields.email}
@@ -267,7 +274,7 @@ export function EnquiryForm() {
       <p className="mt-5 text-[0.9375rem] leading-normal">
         {canSend
           ? "We use these details only to reply to your enquiry."
-          : "Opens in your email app, filled in and ready for you to send."}
+          : "Opens a filled-in email for you to send, in Gmail or your phone’s email app."}
       </p>
     </form>
   );
@@ -285,12 +292,16 @@ function StatusMessage({
     case "drafted":
       return (
         <p className={box}>
-          Your draft is ready, but not sent yet. Press send in your email app.
-          If nothing opened,{" "}
-          <a className="link" href={status.mailto}>
+          Your draft is ready, but not sent yet. Press send in the email that
+          opened. If you don’t see it,{" "}
+          <button type="button" className="link" onClick={onDraft}>
             open the draft again
+          </button>
+          ,{" "}
+          <a className="link" href={status.mailto}>
+            use another email app
           </a>{" "}
-          or use Copy enquiry.
+          or choose Copy enquiry.
         </p>
       );
     case "copied":
@@ -344,7 +355,6 @@ function Field({
   label,
   error,
   note,
-  hint,
   wide,
   children,
 }: {
@@ -352,7 +362,6 @@ function Field({
   label: string;
   error?: string;
   note?: string;
-  hint?: string;
   wide?: boolean;
   children: ReactNode;
 }) {
@@ -363,7 +372,6 @@ function Field({
         className="block text-[0.9375rem] font-semibold text-ink"
       >
         {label}
-        {hint && <span className="font-normal text-slate"> {hint}</span>}
       </label>
       {children}
       {note && (
@@ -389,7 +397,6 @@ function Text({
   value,
   onChange,
   error,
-  hint,
   type = "text",
   autoComplete,
 }: {
@@ -398,12 +405,11 @@ function Text({
   value: string;
   onChange: (value: string) => void;
   error?: string;
-  hint?: string;
   type?: string;
   autoComplete: string;
 }) {
   return (
-    <Field id={id} label={label} error={error} hint={hint}>
+    <Field id={id} label={label} error={error}>
       <input
         id={id}
         name={id}
