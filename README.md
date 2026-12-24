@@ -32,6 +32,13 @@ The logo is `src/assets/xtra-logo.png`. The product
 pictures in `src/assets/renders` were made for this site in Blender. They show
 generic equipment, not a particular model.
 
+## Google search
+
+The build creates `robots.txt` and `sitemap.xml`, and the homepage carries its
+preferred address and business details for search engines. The other spellings
+of the name are `otherNames` in `src/data/site.ts`. The address and phone
+number should match the Google Business Profile exactly.
+
 ## Animation
 
 All scroll-driven motion is in
