@@ -11,15 +11,16 @@ const mona = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const title = `${company.name} | IT supplier and systems integrator in Dehradun`;
+const title = `${company.name}, Dehradun | Computers, servers & networking`;
 const description =
-  "Computers, servers, secure networks, printers and video conferencing for businesses and institutions, supplied and installed by X-Tra Technology, Dehradun.";
+  "X-Tra Technology (Xtra Technology) on Rajpur Road, Dehradun supplies and installs computers, servers, networks, firewalls and printers for businesses.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
   openGraph: {
+    url: "/",
     title,
     description,
     type: "website",
