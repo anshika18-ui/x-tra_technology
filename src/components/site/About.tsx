@@ -11,8 +11,9 @@ export function About() {
             One team, from first conversation to working office
           </h2>
           <p className="lead">
-            X-Tra Technology is an IT supplier and systems integrator on Rajpur
-            Road, Dehradun, working with businesses and institutions.
+            X-Tra Technology, often written Xtra Technology, is an IT supplier
+            and systems integrator on Rajpur Road, Dehradun (DDN), working with
+            businesses and institutions.
           </p>
         </div>
         <div className="about-picture">
