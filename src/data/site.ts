@@ -366,7 +366,7 @@ export const processSteps = [
 ];
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.xtratechnology.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://xtratechnology.com";
 
 /**
  * Leave empty to use the email-draft form. Set to "/api/enquiry.php" once the
