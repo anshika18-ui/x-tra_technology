@@ -6,6 +6,8 @@
 
 export const company = {
   name: "X-Tra Technology",
+  /** Other ways people write the name, for search engines. */
+  otherNames: ["Xtra Technology", "Xtra Tech"],
   city: "Dehradun, Uttarakhand",
   contactPerson: "Manoj Kr. Upadhyay",
   phone: { display: "+91 95577 91015", href: "tel:+919557791015" },
